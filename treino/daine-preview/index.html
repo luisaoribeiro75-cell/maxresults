@@ -340,7 +340,7 @@
   <div class="day-modal-overlay" id="dayModal">
     <div class="day-modal">
       <h3>⚙️ Dias de Treino</h3>
-      <p>Escolha 4 dias para treinar esta semana</p>
+      <p>Escolha 3 dias para treinar esta semana (de preferência com 1 dia de descanso entre eles)</p>
       <div id="dayOptions"></div>
       <div class="day-modal-actions">
         <button class="cancel-btn" onclick="closeDayModal()">Cancelar</button>
@@ -352,7 +352,11 @@
   <div class="week-overview" id="weekOverview"></div>
   <button class="assess-toggle" id="assessToggle">📊 Avaliação Física<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
   <div class="assess-panel" id="assessPanel"></div>
-  <footer class="footer">Mix#7 &middot; 4x/semana (Anterior / Posterior) &middot; Metodologia MaxResults &middot; Luisão Ribeiro<br>Atualizado 21/10/2026</footer>
+          <!-- autor:ini -->
+<style>.mr-autor{box-sizing:border-box;display:flex;gap:14px;align-items:center;margin:28px auto 8px;width:auto;max-width:min(560px,100%);overflow-wrap:anywhere;padding:14px 16px;border:1px solid var(--border-light,rgba(127,127,127,.25));border-radius:var(--radius,16px);background:var(--surface,transparent)}.mr-autor img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.mr-autor-t{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:13px;line-height:1.4;color:var(--text-dim,inherit)}.mr-autor-k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted,inherit)}.mr-autor-n{font-weight:700;font-size:15px;color:var(--text,inherit)}</style>
+<section class="mr-autor" aria-label="Quem monta seu treino"><img src="data:image/jpeg;base64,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" alt="Luisão Ribeiro"><div class="mr-autor-t"><span class="mr-autor-k">Quem monta seu treino</span><span class="mr-autor-n">Luisão Ribeiro · dou aula desde 1995</span><span>8 certificações internacionais</span><span>CREF 003063-PR</span><span>Cada vídeo aqui fui eu que escolhi pra você.</span></div></section>
+<!-- autor:fim -->
+  <footer class="footer">Mix#8 &middot; 3x/semana (Full Body) &middot; Metodologia MaxResults &middot; Luisão Ribeiro<br>Atualizado 30/11/2026</footer>
 </div>
 <div class="video-overlay" id="videoOverlay" onclick="closeVideo()">
   <button class="video-close" onclick="closeVideo()">✕</button>
@@ -363,76 +367,82 @@
 const ATHLETE = 'Daíne';
 
 const WEEKLY_GOALS = [
-  { icon: '🏋️', type: 'strength', text: '<strong>Mix#7 — Anterior / Posterior (4x/sem):</strong> treino NOVO. Agora os dias se dividem em <strong>frente do corpo</strong> (A e C: perna da frente, peito, ombro, tríceps, abdômen) e <strong>parte de trás</strong> (B e D: posterior de coxa, glúteo, costas, bíceps, postura). Cada músculo treina 2x por semana com mais descanso entre um e outro.' },
-  { icon: '💪', type: 'strength', text: '<strong>Continua o foco em FORÇA:</strong> 9 a 12 repetições com carga desafiadora, descanso de 60 a 90s entre as voltas. Funcionou: na avaliação de 22/09 você <strong>ganhou massa magra e perdeu gordura</strong> 👏. Sem aeróbico no fim — o tempo é todo de força.' },
-  { icon: '⏱️', type: 'strength', text: '<strong>Cabe em ~45 min:</strong> aquecimento + mobilidade rápidos → 4 bi-sets → soltura. <strong>Com pouco tempo, faça 3 voltas</strong> em todos os bi-sets. Tudo em bi-set e no mesmo lugar: termina um exercício e faz o par ali do lado, sem sair da estação.' },
-  { icon: '📈', type: 'strength', text: '<strong>Cargas:</strong> abra o exercício pra ver a carga sugerida (tirada do que você anotou no ciclo passado). Teste, anote no campo kg e, se fechar as 12 com boa técnica, sobe um pouco na semana seguinte.' },
+  { icon: '🏋️', type: 'strength', text: '<strong>Mix#8 — Full Body (3x/sem):</strong> treino NOVO. Agora são 3 treinos e <strong>cada um trabalha o corpo todo</strong>: perna, peito, costas e abdômen em todos os dias, com exercícios diferentes em cada um. Se perder um dia, nenhum músculo fica pra trás.' },
+  { icon: '💪', type: 'strength', text: '<strong>Continua o foco em FORÇA:</strong> 9 a 12 repetições com carga desafiadora, descanso de 60 a 90s entre as voltas. É o que segura (e recupera) a massa magra enquanto a gordura cai. Sem aeróbico no fim — o tempo é todo de força.' },
+  { icon: '⏱️', type: 'strength', text: '<strong>Cabe em ~45 min:</strong> aquecimento rápido + mobilidade da coluna → 4 bi-sets → soltura. <strong>Com pouco tempo, faça 3 voltas</strong> em todos os bi-sets. Tudo no mesmo lugar: termina um exercício e faz o par ali do lado.' },
+  { icon: '📅', type: 'strength', text: '<strong>Dias:</strong> o padrão é Seg · Qua · Sex (com um dia de descanso entre os treinos). Toque na ⚙️ pra escolher os seus 3 dias — o Domingo continua liberado.' },
+  { icon: '📈', type: 'strength', text: '<strong>Cargas:</strong> abra o exercício pra ver a carga sugerida (tirada do que você anotou no Mix#7). Teste, anote no campo kg e, se fechar as 12 com boa técnica, sobe um pouco na semana seguinte.' },
   { icon: '🥩', type: 'assessment', text: '<strong>Proteína continua importando:</strong> alvo de ~1,6 g de proteína por kg de peso por dia, alinhado com a sua nutricionista. É ela que transforma o treino de força em massa magra.' },
-  { icon: '💊', type: 'assessment', text: '<strong>Energia:</strong> não treine em jejum longo e hidrate bem. Se sentir tontura, náusea ou fadiga fora do normal, reduza o volume e me avise.' },
-  { icon: '🛡️', type: 'assessment', text: '<strong>Coluna protegida:</strong> nada de barra nas costas, terra, búlgaro ou torção/flexão forte de tronco. Todas as remadas têm apoio. Dor = para e me avisa.' },
-  { icon: '📊', type: 'assessment', text: '<strong>Avaliação física:</strong> última em 27/10 — peso −2,9 kg, gordura −0,7 kg e cintura −5,5 cm 👏; próxima prevista pra 27/01/27' },
+  { icon: '💧', type: 'assessment', text: '<strong>Energia:</strong> não treine em jejum longo e hidrate bem. Se sentir tontura, náusea ou fadiga fora do normal, reduza o volume e me avise.' },
+  { icon: '🛡️', type: 'assessment', text: '<strong>Coluna protegida:</strong> nada de barra nas costas, terra, búlgaro ou torção/flexão forte de tronco. Todas as remadas têm apoio no peito. A mobilidade do começo é a que cuida da sua lombar — curtinha, mas não pula. Dor = para e me avisa.' },
+  { icon: '📊', type: 'assessment', text: '<strong>Avaliação física:</strong> última em 27/10 — −2,9 kg e −5,5 cm de cintura 👏; próxima prevista pra 27/01/27' },
 ];
 
 // NOTA: valores em linha limpa (chave: 'url',) — SEM comentário inline, senão o gate mr-verify-videos não lê a chave.
-// Nome e url_media de cada ID conferidos no catálogo MFit (mfit-all.json) em 21/10/2026.
+// Nome e url_media de cada ID conferidos no catálogo MFit (mfit-all.json) em 30/11/2026.
 const V = {
   mobQuadril1: 'https://vd.mfitpersonal.com.br/291/mp4/291.mp4',
   mobOmbro1: 'https://vd.mfitpersonal.com.br/285/mp4/285.mp4',
+  flexaoParede: 'https://vd.mfitpersonal.com.br/760/mp4/760.mp4',
+  ativacaoGluteo: 'https://vd.mfitpersonal.com.br/v2/1065/mp4/1065_opt.mp4',
   mobQuadrilDin: 'https://vd.mfitpersonal.com.br/v2/1062/mp4/1062_opt.mp4',
   alongGluteos2: 'https://vd.mfitpersonal.com.br/83/mp4/83.mp4',
+  alongAbdomen: 'https://vd.mfitpersonal.com.br/80/mp4/80.mp4',
+  gatoCamelo: 'https://vd.mfitpersonal.com.br/300/mp4/300.mp4',
   alongCervical: 'https://vd.mfitpersonal.com.br/v2/1144/mp4/1144_opt.mp4',
-  cadeiraExt: 'https://vd.mfitpersonal.com.br/504/mp4/504.mp4',
-  cadeiraExtUni: 'https://vd.mfitpersonal.com.br/505/mp4/505.mp4',
-  supinoInclHalteres: 'https://vd.mfitpersonal.com.br/195/mp4/195.mp4',
-  supinoMaqNeutra: 'https://vd.mfitpersonal.com.br/539/mp4/539.mp4',
-  legPressHoriz: 'https://vd.mfitpersonal.com.br/491/mp4/491.mp4',
+  supinoMaqInclNeutra: 'https://vd.mfitpersonal.com.br/533/mp4/533.mp4',
+  peckDeck: 'https://vd.mfitpersonal.com.br/v2/1135/mp4/1135_opt.mp4',
+  supinoRetoHalteres: 'https://vd.mfitpersonal.com.br/201/mp4/201.mp4',
+  legPress45PesAfastados: 'https://vd.mfitpersonal.com.br/496/mp4/496.mp4',
   legPress45: 'https://vd.mfitpersonal.com.br/495/mp4/495.mp4',
-  elevFrontalNeutra: 'https://vd.mfitpersonal.com.br/340/mp4/340.mp4',
-  desenvArnold: 'https://vd.mfitpersonal.com.br/101/mp4/101.mp4',
-  aducaoMaq: 'https://vd.mfitpersonal.com.br/514/mp4/514.mp4',
-  abducaoMaq: 'https://vd.mfitpersonal.com.br/515/mp4/515.mp4',
-  abducaoPeCaneleira: 'https://vd.mfitpersonal.com.br/249/mp4/249.mp4',
-  tricepsCorda: 'https://vd.mfitpersonal.com.br/418/mp4/418.mp4',
-  tricepsFrancesSentado: 'https://vd.mfitpersonal.com.br/135/mp4/135.mp4',
-  puxadaTriangulo: 'https://vd.mfitpersonal.com.br/569/mp4/569.mp4',
-  puxadaAberta: 'https://vd.mfitpersonal.com.br/565/mp4/565.mp4',
-  remadaFechadaIncl: 'https://vd.mfitpersonal.com.br/212/mp4/212.mp4',
-  remadaUniSerrote: 'https://vd.mfitpersonal.com.br/210/mp4/210.mp4',
+  cadeiraExt: 'https://vd.mfitpersonal.com.br/504/mp4/504.mp4',
   cadeiraFlexora: 'https://vd.mfitpersonal.com.br/502/mp4/502.mp4',
-  cadeiraFlexoraUni: 'https://vd.mfitpersonal.com.br/503/mp4/503.mp4',
-  facePull: 'https://vd.mfitpersonal.com.br/v2/1110/mp4/1110_opt.mp4',
-  crucifixoInvMaq: 'https://vd.mfitpersonal.com.br/531/mp4/531.mp4',
-  elevQuadrilMaq: 'https://vd.mfitpersonal.com.br/473/mp4/473.mp4',
-  elevQuadrilUni: 'https://vd.mfitpersonal.com.br/255/mp4/255.mp4',
-  roscaMarteloAlt: 'https://vd.mfitpersonal.com.br/107/mp4/107.mp4',
-  roscaAlternada: 'https://vd.mfitpersonal.com.br/110/mp4/110.mp4',
-  abdomSupraPernasDobradas: 'https://vd.mfitpersonal.com.br/727/mp4/727.mp4',
+  elevQuadrilBanco: 'https://vd.mfitpersonal.com.br/246/mp4/246.mp4',
+  abducaoMaqFrente: 'https://vd.mfitpersonal.com.br/516/mp4/516.mp4',
+  aducaoMaq: 'https://vd.mfitpersonal.com.br/514/mp4/514.mp4',
+  remadaMaqNeutra: 'https://vd.mfitpersonal.com.br/540/mp4/540.mp4',
+  puxadaArticulada: 'https://vd.mfitpersonal.com.br/563/mp4/563.mp4',
+  remadaUniBancoIncl: 'https://vd.mfitpersonal.com.br/211/mp4/211.mp4',
+  desenvSentadoNeutra: 'https://vd.mfitpersonal.com.br/342/mp4/342.mp4',
+  desenvMaqNeutra: 'https://vd.mfitpersonal.com.br/507/mp4/507.mp4',
+  crucifixoInvBancoIncl: 'https://vd.mfitpersonal.com.br/213/mp4/213.mp4',
+  roscaAltBancoIncl: 'https://vd.mfitpersonal.com.br/320/mp4/320.mp4',
+  roscaDiretaHalteres: 'https://vd.mfitpersonal.com.br/109/mp4/109.mp4',
+  tricepsPoliaReta: 'https://vd.mfitpersonal.com.br/415/mp4/415.mp4',
+  pallofPress: 'https://vd.mfitpersonal.com.br/v2/1113/mp4/1113_opt.mp4',
+  abdomSupraSolo: 'https://vd.mfitpersonal.com.br/780/mp4/780.mp4',
   prancha: 'https://vd.mfitpersonal.com.br/852/mp4/852.mp4',
-  pranchaAlta: 'https://vd.mfitpersonal.com.br/853/mp4/853.mp4',
-  pranchaLateral: 'https://vd.mfitpersonal.com.br/181/mp4/181.mp4',
+  pranchaLateralBaixa: 'https://vd.mfitpersonal.com.br/181/mp4/181.mp4',
+  pranchaLateralAlta: 'https://vd.mfitpersonal.com.br/182/mp4/182.mp4',
 };
 
 const REPS = '3-4 séries (com pouco tempo, faça 3 voltas) · 9-12 reps · descanso 60-90s entre as voltas';
 const REPS3 = '3 séries · 9-12 reps · descanso 60s entre as voltas';
 
-// ─── Blocos compartilhados (aquecimento · mobilidade protetora · soltura) ───
-const AQUEC_ARTICULAR = {
+// ─── Blocos compartilhados (Full Body: perna, peito e costas todo dia → o mesmo aquecimento serve os 3) ───
+// Regra 23: articular + séries leves dos músculos do dia. Sem esteira/bike no começo.
+const AQUECIMENTO = {
   type: 'warmup', label: 'Aquecimento',
-  title: 'Articular — Quadril + Ombro', duration: '1x12 cada',
-  meta: 'Rápido. O aquecimento muscular vem na 1ª volta LEVE de cada bi-set.',
+  title: 'Articular + Séries Leves', duration: '~3 min',
+  meta: 'Aquece fazendo o que vai treinar, só que leve: quadril, ombro, peito e glúteo. Nada de esteira/bike no começo. Depois, a 1ª volta do Bi-Set 1 e do Bi-Set 2 é com metade da carga — é o aquecimento de peito, costas e perna.',
   exercises: [
-    { name: 'Mobilidade de Quadril I', muscle: 'Quadril / Pernas', duration: '1x12/lado', equipment: 'Nenhum (segure num apoio)', tip: 'Segure num apoio e balance a perna pra frente e pra trás com controle, sem jogar a lombar. 12 de cada lado.', video: V.mobQuadril1 },
-    { name: 'Mobilidade de Ombro I', muscle: 'Ombros', duration: '1x12', equipment: 'Nenhum', tip: 'Braços estendidos, círculos amplos e controlados. 12 pra frente, 12 pra trás.', video: V.mobOmbro1 },
+    { name: 'Mobilidade de Quadril I', muscle: 'Quadril / Pernas', duration: '1x10/lado', equipment: 'Nenhum (segure num apoio)', tip: 'Segure num apoio e balance a perna pra frente e pra trás com controle, sem jogar a lombar. 10 de cada lado.', video: V.mobQuadril1 },
+    { name: 'Mobilidade de Ombro I', muscle: 'Ombros', duration: '1x10', equipment: 'Nenhum', tip: 'Braços estendidos, círculos amplos e controlados. 10 pra frente, 10 pra trás.', video: V.mobOmbro1 },
+    { name: 'Flexão de Braços na Parede', muscle: 'Peito / Ombro', duration: '1x12', equipment: 'Parede', tip: 'Mãos na parede na altura do peito, corpo reto e abdômen firme. Leve — só acorda o peito pro supino.', video: V.flexaoParede },
+    { name: 'Ativação de Glúteo com Elevação Pélvica', muscle: 'Glúteos', duration: '1x12', equipment: 'Colchonete', tip: 'Deitada, pés no chão. Sobe o quadril contraindo o glúteo e desce devagar. Sem arquear a lombar no alto.', video: V.ativacaoGluteo },
   ]
 };
 
-const MOBILIDADE_LOMBAR = {
+// Regra 24 (coluna): quadril + glúteo cruzado + abdômen + coluna, em TODO treino.
+const MOBILIDADE_COLUNA = {
   type: 'warmup', label: 'Mobilidade',
-  title: 'Mobilidade de Quadril + Lombar', duration: '25s cada',
-  meta: 'Mobilidade que protege a sua lombar — curtinha, mas não pula. Sem forçar, sem dor.',
+  title: 'Mobilidade de Quadril, Glúteo, Abdômen e Coluna', duration: '~4 min',
+  meta: 'É a mobilidade que cuida da sua lombar — curtinha, mas não pula. Devagar, sem forçar, sem dor.',
   exercises: [
-    { name: 'Mobilidade de Quadril Dinâmico', muscle: 'Flexor do quadril / Lombar', duration: '25s/lado', equipment: 'Colchonete', tip: 'Ajoelhada, uma perna à frente. Leva o quadril pra frente suavemente e volta. 25 segundos cada lado.', video: V.mobQuadrilDin },
-    { name: 'Alongamento de Glúteos II', muscle: 'Glúteos / Quadril', duration: '25s/lado', equipment: 'Colchonete', tip: 'Deitada, cruza uma perna sobre a outra e puxa em direção ao peito. Solta a lombar. 25 segundos cada lado.', video: V.alongGluteos2 },
+    { name: 'Mobilidade de Quadril Dinâmico', muscle: 'Flexor do quadril / Lombar', duration: '8 reps/lado', equipment: 'Colchonete', tip: 'Ajoelhada, uma perna à frente. Leva o quadril pra frente suavemente e volta, tronco alto, sem arquear a lombar.', video: V.mobQuadrilDin },
+    { name: 'Alongamento de Glúteos II', muscle: 'Glúteos / Quadril', duration: '20s/lado', equipment: 'Colchonete', tip: 'Deitada, cruza o tornozelo sobre o joelho oposto e puxa a coxa em direção ao peito. A lombar fica apoiada no chão.', video: V.alongGluteos2 },
+    { name: 'Alongamento Abdomên', muscle: 'Abdômen', duration: '2x15s', equipment: 'Colchonete', tip: 'O vídeo mostra a cobra; você fica na ESFINGE: de barriga pra baixo, apoiada nos antebraços, quadril no chão, peito aberto, respirando. Sentiu a lombar? Desce um pouco o peito.', video: V.alongAbdomen },
+    { name: 'Mobilidade Torárica X', muscle: 'Coluna (gato-camelo)', duration: '8 reps', equipment: 'Colchonete', tip: 'Gato-camelo: em 4 apoios, arredonda as costas pro teto soltando o ar; depois volta só até a coluna reta, sem afundar a lombar. Devagar, sem forçar.', video: V.gatoCamelo },
   ]
 };
 
@@ -445,173 +455,130 @@ const RELAX_FINAL = {
   ]
 };
 
-// ═════════ TREINO A — ANTERIOR 1 (quadríceps · peito · ombro · adutor · tríceps · abdômen) ═════════
+// ═════════ TREINO A — FULL BODY 1 (peito · perna/glúteo · ombro · costas · core · posterior · bíceps) ═════════
 const TREINO_A = [
-  AQUEC_ARTICULAR,
-  MOBILIDADE_LOMBAR,
+  AQUECIMENTO,
+  MOBILIDADE_COLUNA,
   {
     type: 'lift', label: 'Bi-Set 1',
-    title: 'Cadeira Extensora ↔ Supino Inclinado com Halteres', duration: REPS,
-    meta: '1ª volta LEVE pra aquecer. Perna na máquina, peito com halteres no banco ao lado da extensora (segmentos alternados). Descanso 60-90s ao fim do par.',
+    title: 'Supino Máquina Inclinado (Pegada Neutra) ↔ Prancha Isometrica Lateral Alta', duration: REPS,
+    meta: '1ª volta com METADE da carga (aquecimento do peito). Peito na máquina + core lateral no colchonete ao lado. Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Cadeira Extensora', muscle: 'Quadríceps', duration: '3-4x9-12', equipment: 'Máquina extensora', tip: 'Costas apoiadas no encosto, sobe controlando e segura 1s em cima. Desce devagar.', video: V.cadeiraExt, carga: '65 a 70 kg (você anotou 65-68) — fechou as 12? sobe' },
-      { name: 'Supino Inclinado com Halteres', muscle: 'Peitoral superior', duration: '3-4x9-12', equipment: 'Halteres + banco inclinado (ao lado da extensora)', tip: 'Banco a ~30°, pés firmes no chão e lombar apoiada (sem arquear). Desce os halteres até a linha do peito e empurra.', video: V.supinoInclHalteres, carga: '8 a 10 kg cada halter (no supino reto você anotou 10)' },
+      { name: 'Supino Máquina Inclinado (Pegada Neutra)', muscle: 'Peitoral superior', duration: '3-4x9-12', equipment: 'Máquina de supino inclinado', tip: 'Costas e lombar coladas no encosto, empurra sem travar o cotovelo e volta devagar até sentir o peito alongar.', video: V.supinoMaqInclNeutra, carga: '25 a 30 kg (no supino máquina reto você anotou 35) — teste e ajuste' },
+      { name: 'Prancha Isometrica Lateral Alta', muscle: 'Core lateral', duration: '3-4x 20-30s cada lado', equipment: 'Colchonete (no chão, do lado)', tip: 'Apoio na MÃO, braço estendido embaixo do ombro, corpo em linha e quadril alto. Pesou no ombro? Faz no antebraço.', video: V.pranchaLateralAlta, carga: 'Peso do corpo' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 2',
-    title: 'Leg Press Horizontal ↔ Elevação Frontal com Halteres (Pegada Neutra)', duration: REPS,
-    meta: 'Perna na máquina (costas 100% apoiadas) + ombro com halteres ao lado. Descanso 60-90s ao fim do par.',
+    title: 'Leg Press 45 Pés Afastados ↔ Desenvolvimento Sentado com Halteres (Pegada Neutra)', duration: REPS,
+    meta: '1ª volta com METADE da carga (aquecimento da perna). Perna na máquina + ombro sentada num banco COM ENCOSTO ao lado. Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Leg Press Horizontal', muscle: 'Quadríceps / Glúteos', duration: '3-4x9-12', equipment: 'Leg Press Horizontal', tip: 'Costas e lombar coladas no encosto. Empurra pelo calcanhar sem travar o joelho; amplitude confortável, sem tirar o quadril do banco.', video: V.legPressHoriz, carga: 'Máquina nova: comece em ~80 kg e ajuste (no Leg Press 45 você faz 120-140)' },
-      { name: 'Elevação Frontal com Halteres (Pegada Neutra)', muscle: 'Ombro (deltoide anterior)', duration: '3-4x9-12', equipment: 'Halteres', tip: 'Em pé, joelhos levemente dobrados, abdômen firme. Sobe até a linha dos ombros sem balançar o tronco e desce devagar.', video: V.elevFrontalNeutra, carga: '4 a 5 kg cada halter' },
+      { name: 'Leg Press 45 Pés Afastados', muscle: 'Glúteos / Quadríceps / Adutores', duration: '3-4x9-12', equipment: 'Leg Press 45°', tip: 'Pés mais abertos e um pouco mais altos na plataforma, pontas levemente pra fora. Costas e lombar 100% apoiadas: desce só até onde o quadril não sai do banco.', video: V.legPress45PesAfastados, carga: '140 a 150 kg (no Leg Press 45 você anotou 160) — fechou as 12? sobe' },
+      { name: 'Desenvolvimento Sentado com Halteres (Pegada Neutra)', muscle: 'Ombros', duration: '3-4x9-12', equipment: 'Halteres + banco com encosto', tip: 'Palmas viradas uma pra outra, costas no encosto e abdômen firme. Sobe sem arquear a lombar e desce até a linha do queixo.', video: V.desenvSentadoNeutra, carga: '8 a 9 kg cada halter (no Arnold você anotou 8)' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 3',
-    title: 'Adução de Quadril Máquina ↔ Prancha Isometrica Lateral Baixa', duration: REPS3,
-    meta: 'Parte interna da coxa na máquina + core lateral no colchonete ao lado (sem flexão de tronco — protege a coluna). Descanso 60s ao fim do par.',
+    title: 'Remada Máquina (Pegada Neutra) ↔ Abdominal Supra Solo', duration: REPS3,
+    meta: 'Costas na máquina com o PEITO APOIADO (zero carga na lombar) + abdômen no colchonete ao lado. Descanso 60s ao fim do par.',
     exercises: [
-      { name: 'Adução de Quadril Máquina', muscle: 'Adutores', duration: '3x9-12', equipment: 'Máquina adutora', tip: 'Costas apoiadas, fecha as pernas contraindo a parte interna da coxa e volta devagar, sem deixar a placa bater.', video: V.aducaoMaq, carga: '30 a 35 kg — teste e ajuste' },
-      { name: 'Prancha Isometrica Lateral Baixa', muscle: 'Core lateral', duration: '3x 20-30s cada lado', equipment: 'Colchonete (no chão, do lado)', tip: 'Apoio no antebraço, corpo em linha, quadril alto. Respira normal.', video: V.pranchaLateral, carga: 'Peso do corpo' },
+      { name: 'Remada Máquina (Pegada Neutra)', muscle: 'Costas (meio / dorsal)', duration: '3x9-12', equipment: 'Máquina de remada com apoio de peito', tip: 'Peito colado no apoio, puxa as pegadas até a cintura fechando as escápulas e volta controlando. Não tira o peito do apoio.', video: V.remadaMaqNeutra, carga: '35 a 40 kg (na puxada você anotou 35-40) — teste e ajuste' },
+      { name: 'Abdominal Supra Solo', muscle: 'Abdômen', duration: '3x12', equipment: 'Colchonete', tip: 'Joelhos dobrados, pés no chão. Sobe só até tirar as escápulas do chão, lombar apoiada, sem puxar o pescoço.', video: V.abdomSupraSolo, carga: 'Peso do corpo' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 4',
-    title: 'Tríceps na Polia com Corda ↔ Prancha Isométrica', duration: REPS3,
-    meta: 'Braço na polia + core no colchonete ao lado. Descanso 60s ao fim do par.',
+    title: 'Cadeira Flexora ↔ Rosca Alternada Banco Inclinado', duration: REPS3,
+    meta: 'Posterior de coxa na máquina + bíceps sentada no banco inclinado ao lado (costas apoiadas). Descanso 60s ao fim do par.',
     exercises: [
-      { name: 'Tríceps na Polia com Corda', muscle: 'Tríceps', duration: '3x9-12', equipment: 'Polia alta + corda', tip: 'Cotovelos colados no corpo, estende até o fim abrindo a corda. Tronco parado, abdômen firme.', video: V.tricepsCorda, carga: '10 a 15 kg — teste e ajuste' },
-      { name: 'Prancha Isométrica', muscle: 'Core', duration: '3x 30-40s', equipment: 'Colchonete (ao lado da polia)', tip: 'Cotovelos no chão, corpo em linha, abdômen e glúteo contraídos — quadril nem sobe nem cai. Respira normal.', video: V.prancha, carga: 'Peso do corpo' },
+      { name: 'Cadeira Flexora', muscle: 'Posterior de coxa', duration: '3x9-12', equipment: 'Máquina flexora', tip: 'Quadril colado no banco, traz o calcanhar pra baixo e volta controlando a descida.', video: V.cadeiraFlexora, carga: '40 a 42 kg (você anotou 40) — fechou as 12? sobe' },
+      { name: 'Rosca Alternada Banco Inclinado', muscle: 'Bíceps', duration: '3x10 cada braço', equipment: 'Halteres + banco inclinado (ao lado da flexora)', tip: 'Costas apoiadas no banco inclinado, braços soltos ao lado do corpo. Sobe um de cada vez sem tirar o cotovelo do lugar.', video: V.roscaAltBancoIncl, carga: '7 a 8 kg cada halter (na rosca alternada você anotou 9; inclinada é mais difícil)' },
     ]
   },
   RELAX_FINAL,
 ];
 
-// ═════════ TREINO B — POSTERIOR 1 (costas · glúteo médio · posterior de coxa · postura · glúteo · bíceps) ═════════
+// ═════════ TREINO B — FULL BODY 2 (peito · core · quadríceps · ombro post. · costas · glúteo · tríceps · anti-rotação) ═════════
 const TREINO_B = [
-  AQUEC_ARTICULAR,
-  MOBILIDADE_LOMBAR,
+  AQUECIMENTO,
+  MOBILIDADE_COLUNA,
   {
     type: 'lift', label: 'Bi-Set 1',
-    title: 'Puxada Neutra triangulo ↔ Abdução de Quadril em Pé com Caneleira', duration: REPS,
-    meta: '1ª volta LEVE pra aquecer. Costas no puxador + glúteo médio em pé ali do lado (segurando no puxador). Descanso 60-90s ao fim do par.',
+    title: 'Peck Deck ↔ Prancha Isométrica', duration: REPS,
+    meta: '1ª volta com METADE da carga (aquecimento do peito). Peito na máquina + core no colchonete ao lado. Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Puxada Neutra triangulo', muscle: 'Costas (dorsal)', duration: '3-4x9-12', equipment: 'Puxador + triângulo', tip: 'Sentada, peito aberto, puxa o triângulo até a parte de cima do peito levando os cotovelos pra baixo. Sem jogar o tronco pra trás.', video: V.puxadaTriangulo, carga: '40 a 45 kg (na puxada aberta você anotou 45)' },
-      { name: 'Abdução de Quadril em Pé com Caneleira', muscle: 'Glúteo médio', duration: '3-4x12 cada lado', equipment: 'Caneleira (segure no puxador)', tip: 'Em pé, caneleira no tornozelo, segura no apoio. Abre a perna pro lado contraindo o glúteo, sem inclinar o tronco. Troca de lado.', video: V.abducaoPeCaneleira, carga: '3 a 5 kg de caneleira' },
+      { name: 'Peck Deck', muscle: 'Peitoral', duration: '3-4x9-12', equipment: 'Máquina peck deck (voador)', tip: 'Costas coladas no encosto, cotovelos levemente dobrados. Fecha os braços à frente apertando o peito e volta devagar, sem passar da linha do corpo.', video: V.peckDeck, carga: '25 a 30 kg — teste e ajuste' },
+      { name: 'Prancha Isométrica', muscle: 'Core', duration: '3-4x 30-40s', equipment: 'Colchonete (no chão, do lado)', tip: 'Cotovelos no chão, corpo em linha, abdômen e glúteo contraídos — quadril nem sobe nem cai. Respira normal.', video: V.prancha, carga: 'Peso do corpo' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 2',
-    title: 'Cadeira Flexora ↔ Remada Fechada com Halteres no Banco Inclinado', duration: REPS,
-    meta: 'Posterior de coxa na máquina + costas com o PEITO APOIADO no banco inclinado ao lado (zero carga na lombar). Descanso 60-90s ao fim do par.',
+    title: 'Cadeira Extensora ↔ Crucifixo Inverso no Banco Inclinado', duration: REPS,
+    meta: '1ª volta com METADE da carga (aquecimento da perna). Quadríceps na máquina + ombro de trás/postura de bruços no banco inclinado ao lado (peito apoiado). Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Cadeira Flexora', muscle: 'Posterior de coxa', duration: '3-4x9-12', equipment: 'Máquina flexora', tip: 'Quadril colado no banco, traz o calcanhar pra baixo e volta controlando a descida.', video: V.cadeiraFlexora, carga: '40 a 42 kg (você anotou 40) — fechou as 12? sobe' },
-      { name: 'Remada Fechada com Halteres no Banco Inclinado', muscle: 'Costas (meio / postura)', duration: '3-4x9-12', equipment: 'Halteres + banco inclinado (ao lado da flexora)', tip: 'De bruços no banco, peito apoiado. Puxa os halteres rente ao corpo fechando as escápulas. O apoio do peito protege a lombar.', video: V.remadaFechadaIncl, carga: '10 a 12 kg cada halter (na remada curvada você anotou 12)' },
+      { name: 'Cadeira Extensora', muscle: 'Quadríceps', duration: '3-4x9-12', equipment: 'Máquina extensora', tip: 'Costas apoiadas no encosto, sobe controlando e segura 1s em cima. Desce devagar.', video: V.cadeiraExt, carga: '80 a 85 kg (você anotou 82) — fechou as 12? sobe' },
+      { name: 'Crucifixo Inverso no Banco Inclinado', muscle: 'Deltoide posterior / Postura', duration: '3-4x12', equipment: 'Halteres leves + banco inclinado (ao lado da extensora)', tip: 'De bruços no banco, peito apoiado. Abre os braços pros lados até a linha dos ombros fechando as escápulas e desce devagar.', video: V.crucifixoInvBancoIncl, carga: '4 a 5 kg cada halter' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 3',
-    title: 'Face Pull ↔ Prancha Isometrica Lateral Baixa', duration: REPS3,
-    meta: 'Postura de ombro na polia + core lateral (ótimo pra estabilidade da coluna) no colchonete ao lado. Descanso 60s ao fim do par.',
+    title: 'Puxada Articulada Aberta ↔ Elevação de Quadril apoiando banco nas costas', duration: REPS3,
+    meta: 'Costas na máquina + glúteo com halter apoiado num banco ao lado. Descanso 60s ao fim do par.',
     exercises: [
-      { name: 'Face Pull', muscle: 'Deltoide posterior / Escápulas', duration: '3x12', equipment: 'Polia alta + corda', tip: 'Puxa a corda em direção ao rosto com os cotovelos altos e abre as mãos no final. Tronco parado.', video: V.facePull, carga: '10 a 15 kg — teste e ajuste' },
-      { name: 'Prancha Isometrica Lateral Baixa', muscle: 'Core lateral', duration: '3x 20-30s cada lado', equipment: 'Colchonete (ao lado da polia)', tip: 'Apoio no antebraço, corpo em linha, quadril alto. Respira normal.', video: V.pranchaLateral, carga: 'Peso do corpo' },
+      { name: 'Puxada Articulada Aberta', muscle: 'Costas (dorsal)', duration: '3x9-12', equipment: 'Puxada articulada (máquina)', tip: 'Sentada, peito aberto, puxa as pegadas pra baixo levando os cotovelos em direção ao corpo. Sem jogar o tronco pra trás.', video: V.puxadaArticulada, carga: '35 a 40 kg (na puxada você anotou 35-40)' },
+      { name: 'Elevação de Quadril apoiando banco nas costas', muscle: 'Glúteos', duration: '3x9-12', equipment: 'Banco + 1 halter (com toalha no quadril)', tip: 'Escápulas apoiadas no banco, halter sobre o quadril. Sobe até o tronco ficar alinhado com as coxas, segura 1s contraindo o glúteo e desce. No alto, costela pra baixo: não arqueia a lombar.', video: V.elevQuadrilBanco, carga: '16 a 20 kg de halter (na máquina você anotou 40) — ficou leve? sobe' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 4',
-    title: 'Elevação de Quadril na Maquina ↔ Rosca Martelo Alternada com Halteres', duration: REPS3,
-    meta: 'Glúteo na máquina + bíceps com halteres ao lado. Descanso 60s ao fim do par.',
+    title: 'Tríceps na Polia com Barra Reta ↔ Pallof Press', duration: REPS3,
+    meta: 'Os dois no MESMO crossover: tríceps na polia alta, Pallof na polia na altura do peito. Descanso 60s ao fim do par.',
     exercises: [
-      { name: 'Elevação de Quadril na Maquina', muscle: 'Glúteos', duration: '3x9-12', equipment: 'Máquina de elevação de quadril', tip: 'Costas apoiadas, sobe o quadril contraindo o glúteo e segura 1s em cima. Não estende demais a lombar no topo.', video: V.elevQuadrilMaq, carga: '30 a 40 kg — teste e ajuste' },
-      { name: 'Rosca Martelo Alternada com Halteres', muscle: 'Bíceps / Antebraço', duration: '3x10 cada braço', equipment: 'Halteres', tip: 'Palmas viradas uma pra outra, cotovelo colado no corpo, sobe um braço de cada vez sem embalar o tronco.', video: V.roscaMarteloAlt, carga: '8 kg cada halter (na rosca direta você anotou 8-9)' },
+      { name: 'Tríceps na Polia com Barra Reta', muscle: 'Tríceps', duration: '3x9-12', equipment: 'Polia alta + barra reta', tip: 'Cotovelos colados no corpo, estende até o fim e volta devagar. Tronco parado, abdômen firme.', video: V.tricepsPoliaReta, carga: '25 a 30 kg (na corda você anotou 35; com barra mantém a técnica) — teste e ajuste' },
+      { name: 'Pallof Press', muscle: 'Core (anti-rotação)', duration: '3x10 cada lado', equipment: 'Polia na altura do peito + pegador', tip: 'De lado pra polia, pés afastados, segura o pegador no peito e empurra os braços à frente. Segura 2s SEM deixar o tronco girar e volta. Ótimo pra estabilidade da coluna.', video: V.pallofPress, carga: '5 a 10 kg — teste e ajuste' },
     ]
   },
   RELAX_FINAL,
 ];
 
-// ═════════ TREINO C — ANTERIOR 2 (peito · quadríceps · ombro · tríceps · adutor · abdômen) ═════════
+// ═════════ TREINO C — FULL BODY 3 (peito · glúteo médio · perna · costas · ombro · core · adutor · bíceps) ═════════
 const TREINO_C = [
-  AQUEC_ARTICULAR,
-  MOBILIDADE_LOMBAR,
+  AQUECIMENTO,
+  MOBILIDADE_COLUNA,
   {
     type: 'lift', label: 'Bi-Set 1',
-    title: 'Supino Maquina (Pegada Neutra) ↔ Prancha Isométrica Alta', duration: REPS,
-    meta: '1ª volta LEVE pra aquecer. Peito na máquina + core no colchonete ao lado. Descanso 60-90s ao fim do par.',
+    title: 'Supino Reto com Halteres ↔ Abdução de Quadril Máquina com Corpo a Frente', duration: REPS,
+    meta: '1ª volta com METADE da carga (aquecimento do peito). Peito com halteres num banco ao lado da abdutora + glúteo médio na máquina (segmentos alternados). Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Supino Maquina (Pegada Neutra)', muscle: 'Peitoral', duration: '3-4x9-12', equipment: 'Máquina de supino', tip: 'Costas coladas no encosto, empurra sem travar o cotovelo e volta devagar até sentir o peito alongar.', video: V.supinoMaqNeutra, carga: '20 a 30 kg — teste e ajuste' },
-      { name: 'Prancha Isométrica Alta', muscle: 'Core', duration: '3x 30s', equipment: 'Colchonete (no chão, do lado)', tip: 'Mãos embaixo dos ombros, braços estendidos, corpo em linha. Quadril firme, sem afundar a lombar.', video: V.pranchaAlta, carga: 'Peso do corpo' },
+      { name: 'Supino Reto com Halteres', muscle: 'Peitoral', duration: '3-4x9-12', equipment: 'Halteres + banco reto (ao lado da abdutora)', tip: 'Pés firmes no chão (ou no banco, se a lombar arquear), escápulas encaixadas. Desce os halteres até a linha do peito e empurra.', video: V.supinoRetoHalteres, carga: '10 a 12 kg cada halter (no supino inclinado você anotou 10)' },
+      { name: 'Abdução de Quadril Máquina com Corpo a Frente', muscle: 'Glúteo médio / Glúteo máximo', duration: '3-4x12', equipment: 'Máquina abdutora', tip: 'Sentada, inclina o tronco à frente com a coluna RETA (dobra no quadril, não nas costas), mãos apoiadas. Abre as pernas contraindo o glúteo e volta devagar.', video: V.abducaoMaqFrente, carga: '45 a 50 kg (na abdução normal você anotou 55) — teste e ajuste' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 2',
-    title: 'Leg Press 45 ↔ Desenvolvimento Arnold Sentado', duration: REPS,
-    meta: 'Perna na máquina + ombro com halteres sentada num banco COM ENCOSTO ao lado. Descanso 60-90s ao fim do par.',
+    title: 'Leg Press 45 ↔ Remada Unilateral com Halteres no Banco Inclinado (Serrote)', duration: REPS3,
+    meta: '1ª volta com METADE da carga (aquecimento da perna e das costas). Perna na máquina + costas de bruços no banco inclinado ao lado (peito apoiado). Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Leg Press 45', muscle: 'Quadríceps / Glúteos', duration: '3-4x9-12', equipment: 'Leg Press 45°', tip: 'Costas e lombar 100% apoiadas. Desce até onde o quadril não sai do banco e empurra pelo calcanhar, sem travar o joelho.', video: V.legPress45, carga: '130 a 140 kg (você anotou 120-140)' },
-      { name: 'Desenvolvimento Arnold Sentado', muscle: 'Ombros', duration: '3-4x9-12', equipment: 'Halteres + banco com encosto', tip: 'Começa com as palmas viradas pra você na altura do queixo; sobe girando até as palmas ficarem pra frente. Costas no encosto, sem arquear.', video: V.desenvArnold, carga: '7 a 8 kg cada halter (no desenvolvimento você anotou 9-10)' },
+      { name: 'Leg Press 45', muscle: 'Quadríceps / Glúteos', duration: '3x9-12', equipment: 'Leg Press 45°', tip: 'Costas e lombar 100% apoiadas. Desce até onde o quadril não sai do banco e empurra pelo calcanhar, sem travar o joelho.', video: V.legPress45, carga: '160 kg (você anotou 160) — fechou as 12? sobe' },
+      { name: 'Remada Unilateral com Halteres no Banco Inclinado (Serrote)', muscle: 'Costas (dorsal)', duration: '3x10 cada lado', equipment: 'Halter + banco inclinado (ao lado do leg press)', tip: 'Peito apoiado no banco inclinado, um braço de cada vez. Puxa o halter até a cintura fechando a escápula e desce controlando. Troca de lado.', video: V.remadaUniBancoIncl, carga: '14 a 16 kg (no serrote você anotou 20; com peito apoiado não dá pra roubar)' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 3',
-    title: 'Cadeira Extensora Unilateral ↔ Tríceps Francês Sentado com Halteres', duration: REPS3,
-    meta: 'Quadríceps uma perna de cada vez + tríceps sentada com encosto ao lado. Descanso 60s ao fim do par.',
+    title: 'Desenvolvimento Máquina (Pegada Neutra) ↔ Prancha Isometrica Lateral Baixa', duration: REPS3,
+    meta: 'Ombro na máquina (costas apoiadas) + core lateral no colchonete ao lado. Descanso 60s ao fim do par.',
     exercises: [
-      { name: 'Cadeira Extensora Unilateral', muscle: 'Quadríceps', duration: '3x10 cada perna', equipment: 'Máquina extensora', tip: 'Uma perna de cada vez, sobe controlando e segura 1s em cima. Corrige a diferença de força entre as pernas.', video: V.cadeiraExtUni, carga: '30 a 35 kg (metade do que você faz com as duas)' },
-      { name: 'Tríceps Francês Sentado com Halteres', muscle: 'Tríceps', duration: '3x9-12', equipment: '1 halter + banco com encosto', tip: 'Sentada com as costas apoiadas e abdômen firme, segura o halter com as duas mãos atrás da cabeça e estende os cotovelos. Não arqueia a lombar.', video: V.tricepsFrancesSentado, carga: '8 a 10 kg' },
+      { name: 'Desenvolvimento Máquina (Pegada Neutra)', muscle: 'Ombros', duration: '3x9-12', equipment: 'Máquina de desenvolvimento', tip: 'Costas e lombar coladas no encosto. Empurra pra cima sem travar o cotovelo e desce até a linha do queixo.', video: V.desenvMaqNeutra, carga: '20 a 25 kg — teste e ajuste' },
+      { name: 'Prancha Isometrica Lateral Baixa', muscle: 'Core lateral', duration: '3x 20-30s cada lado', equipment: 'Colchonete (no chão, do lado)', tip: 'Apoio no antebraço, corpo em linha, quadril alto. Respira normal.', video: V.pranchaLateralBaixa, carga: 'Peso do corpo' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 4',
-    title: 'Adução de Quadril Máquina ↔ Abdominal Supra Pernas Dobradas', duration: REPS3,
-    meta: 'Parte interna da coxa + abdômen no colchonete ao lado. Descanso 60s ao fim do par.',
+    title: 'Adução de Quadril Máquina ↔ Rosca Direta com Halteres', duration: REPS3,
+    meta: 'Parte interna da coxa na máquina + bíceps em pé ao lado. Descanso 60s ao fim do par.',
     exercises: [
-      { name: 'Adução de Quadril Máquina', muscle: 'Adutores', duration: '3x9-12', equipment: 'Máquina adutora', tip: 'Costas apoiadas, fecha as pernas devagar e volta controlando.', video: V.aducaoMaq, carga: '30 a 35 kg — teste e ajuste' },
-      { name: 'Abdominal Supra Pernas Dobradas', muscle: 'Abdômen', duration: '3x12', equipment: 'Colchonete', tip: 'Pés no chão, joelhos dobrados. Sobe só até tirar as escápulas do chão, lombar apoiada, sem puxar o pescoço.', video: V.abdomSupraPernasDobradas, carga: 'Peso do corpo' },
-    ]
-  },
-  RELAX_FINAL,
-];
-
-// ═════════ TREINO D — POSTERIOR 2 (costas · glúteo · posterior de coxa · postura · glúteo médio · bíceps) ═════════
-const TREINO_D = [
-  AQUEC_ARTICULAR,
-  MOBILIDADE_LOMBAR,
-  {
-    type: 'lift', label: 'Bi-Set 1',
-    title: 'Puxada Aberta Barra reta ↔ Elevação de Quadril Unilateral', duration: REPS3,
-    meta: '1ª volta LEVE pra aquecer. Costas no puxador + glúteo no colchonete ao lado. Descanso 60-90s ao fim do par.',
-    exercises: [
-      { name: 'Puxada Aberta Barra reta', muscle: 'Costas (dorsal)', duration: '3x9-12', equipment: 'Puxador', tip: 'Pegada aberta, puxa a barra até a parte de cima do peito fechando as escápulas. Sem jogar o tronco pra trás.', video: V.puxadaAberta, carga: '45 a 47 kg (você anotou 45)' },
-      { name: 'Elevação de Quadril Unilateral', muscle: 'Glúteos', duration: '3x10 cada lado', equipment: 'Colchonete (ao lado do puxador)', tip: 'Deitada, um pé no chão e a outra perna estendida. Sobe o quadril contraindo o glúteo, segura 1s e desce. Sem hiperestender a lombar.', video: V.elevQuadrilUni, carga: 'Peso do corpo — ficou fácil? apoia um halter no quadril' },
-    ]
-  },
-  {
-    type: 'lift', label: 'Bi-Set 2',
-    title: 'Cadeira Flexora Unilateral ↔ Remada Unilateral Halteres - Pegada Neutra (Serrote)', duration: REPS3,
-    meta: 'Posterior de coxa uma perna de cada vez + costas com joelho e mão APOIADOS no banco ao lado. Descanso 60-90s ao fim do par.',
-    exercises: [
-      { name: 'Cadeira Flexora Unilateral', muscle: 'Posterior de coxa', duration: '3x10 cada perna', equipment: 'Máquina flexora', tip: 'Uma perna de cada vez, quadril colado no banco, controla a volta.', video: V.cadeiraFlexoraUni, carga: '20 kg (metade do que você faz com as duas)' },
-      { name: 'Remada Unilateral Halteres - Pegada Neutra (Serrote)', muscle: 'Costas (dorsal)', duration: '3x10 cada lado', equipment: 'Halter + banco (ao lado da flexora)', tip: 'Um joelho e uma mão no banco, coluna neutra. Puxa o halter até a cintura fechando a escápula. Troca de lado.', video: V.remadaUniSerrote, carga: '14 a 16 kg (você anotou 16)' },
-    ]
-  },
-  {
-    type: 'lift', label: 'Bi-Set 3',
-    title: 'Crucifixo Inverso Máquina ↔ Prancha Isometrica Lateral Baixa', duration: REPS3,
-    meta: 'Postura de ombro na máquina (sentada, peito apoiado) + core lateral no colchonete ao lado. Descanso 60s ao fim do par.',
-    exercises: [
-      { name: 'Crucifixo Inverso Máquina', muscle: 'Deltoide posterior / Postura', duration: '3x12', equipment: 'Máquina (voador invertido)', tip: 'Peito no encosto, abre os braços pra trás fechando as escápulas e volta devagar.', video: V.crucifixoInvMaq, carga: '15 a 20 kg — teste e ajuste' },
-      { name: 'Prancha Isometrica Lateral Baixa', muscle: 'Core lateral', duration: '3x 20-30s cada lado', equipment: 'Colchonete', tip: 'Apoio no antebraço, quadril alto, corpo em linha. Respira normal.', video: V.pranchaLateral, carga: 'Peso do corpo' },
-    ]
-  },
-  {
-    type: 'lift', label: 'Bi-Set 4',
-    title: 'Abdução de Quadril Máquina ↔ Rosca Alternada com Halteres', duration: REPS3,
-    meta: 'Glúteo médio na máquina + bíceps com halteres ao lado. Descanso 60s ao fim do par.',
-    exercises: [
-      { name: 'Abdução de Quadril Máquina', muscle: 'Glúteo médio', duration: '3x9-12', equipment: 'Máquina abdutora', tip: 'Costas apoiadas, abre as pernas contraindo o glúteo e volta devagar.', video: V.abducaoMaq, carga: '35 a 40 kg — teste e ajuste' },
-      { name: 'Rosca Alternada com Halteres', muscle: 'Bíceps', duration: '3x10 cada braço', equipment: 'Halteres', tip: 'Um braço de cada vez, gira a palma pra cima na subida, cotovelo parado, sem embalar o tronco.', video: V.roscaAlternada, carga: '8 a 9 kg cada halter' },
+      { name: 'Adução de Quadril Máquina', muscle: 'Adutores', duration: '3x9-12', equipment: 'Máquina adutora', tip: 'Costas apoiadas, fecha as pernas contraindo a parte interna da coxa e volta devagar, sem deixar a placa bater.', video: V.aducaoMaq, carga: '55 kg (você anotou 55) — fechou as 12? sobe' },
+      { name: 'Rosca Direta com Halteres', muscle: 'Bíceps', duration: '3x9-12', equipment: 'Halteres', tip: 'Em pé, joelhos levemente dobrados e abdômen firme. Sobe os dois halteres juntos sem embalar o tronco e desce devagar.', video: V.roscaDiretaHalteres, carga: '8 a 9 kg cada halter (você anotou 8-9)' },
     ]
   },
   RELAX_FINAL,
@@ -648,14 +615,13 @@ function buildWeek() {
 }
 
 const TRAINING_SLOTS = [
-  { label: 'Treino A — Anterior 1', blocks: TREINO_A },
-  { label: 'Treino B — Posterior 1', blocks: TREINO_B },
-  { label: 'Treino C — Anterior 2', blocks: TREINO_C },
-  { label: 'Treino D — Posterior 2', blocks: TREINO_D },
+  { label: 'Treino A — Full Body 1', blocks: TREINO_A },
+  { label: 'Treino B — Full Body 2', blocks: TREINO_B },
+  { label: 'Treino C — Full Body 3', blocks: TREINO_C },
 ];
 const ALL_DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
-const DAY_CONFIG_KEY = 'maxresults-daine-preview-days-v2';
-const DEFAULT_DAYS = ['Seg', 'Ter', 'Qui', 'Sex'];
+const DAY_CONFIG_KEY = 'maxresults-daine-days-c8';
+const DEFAULT_DAYS = ['Seg', 'Qua', 'Sex'];
 
 function loadDayConfig() {
   try { return JSON.parse(localStorage.getItem(DAY_CONFIG_KEY)) || DEFAULT_DAYS; }
@@ -684,7 +650,7 @@ function getWeekKey() {
 }
 
 
-const STORAGE_KEY = 'maxresults-daine-c7-' + getWeekKey() + '-v1';
+const STORAGE_KEY = 'maxresults-daine-c8-' + getWeekKey() + '-v1';
 let currentDayIndex = 0;
 let completedExercises = loadProgress();
 
@@ -876,7 +842,7 @@ function limitDaySelection() {
 function saveDayConfig() {
   const checked = [...document.querySelectorAll('#dayOptions input:checked')].map(cb => cb.value);
   if (checked.length < 1) { alert('Selecione pelo menos 1 dia!'); return; }
-  if (checked.length > 4) { alert('Máximo 4 dias!'); return; }
+  if (checked.length > 3) { alert('Máximo 3 dias!'); return; }
   localStorage.setItem(DAY_CONFIG_KEY, JSON.stringify(checked));
   WEEK_SCHEDULE = buildSchedule();
   WEEK = buildWeek();
@@ -976,8 +942,8 @@ function updateFinishButton() {
   }
 }
 
-const LOAD_KEY = 'maxresults-daine-c7-loads-v1';
-const REST_KEY = 'maxresults-daine-c7-rest-v1';
+const LOAD_KEY = 'maxresults-daine-c8-loads-v1';
+const REST_KEY = 'maxresults-daine-c8-rest-v1';
 function loadLoads() { try { return JSON.parse(localStorage.getItem(LOAD_KEY)||'{}'); } catch { return {}; } }
 function saveLoad(input) { const loads=loadLoads(); const k=input.dataset.loadKey; input.value.trim() ? loads[k]=input.value.trim() : delete loads[k]; localStorage.setItem(LOAD_KEY, JSON.stringify(loads)); }
 function restoreLoads() { const loads=loadLoads(); document.querySelectorAll('.load-input').forEach(i => { const k=i.dataset.loadKey; if (loads[k]) i.value=loads[k]; }); }
@@ -1466,5 +1432,6 @@ loadAvatar();
   closeVideo = function() { origClose(); if (history.state && history.state.mrVideo) history.back(); };
 })();
 </script>
+<script src="../../assets/sem-desculpas.js" data-aluno="daine" data-nome="Daíne" defer></script>
 </body>
 </html>
