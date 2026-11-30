@@ -369,7 +369,7 @@ const ATHLETE = 'Daíne';
 const WEEKLY_GOALS = [
   { icon: '🏋️', type: 'strength', text: '<strong>Mix#8 — Full Body (3x/sem):</strong> treino NOVO. Agora são 3 treinos e <strong>cada um trabalha o corpo todo</strong>: perna, peito, costas e abdômen em todos os dias, com exercícios diferentes em cada um. Se perder um dia, nenhum músculo fica pra trás.' },
   { icon: '💪', type: 'strength', text: '<strong>Continua o foco em FORÇA:</strong> 9 a 12 repetições com carga desafiadora, descanso de 60 a 90s entre as voltas. É o que segura (e recupera) a massa magra enquanto a gordura cai. Sem aeróbico no fim — o tempo é todo de força.' },
-  { icon: '⏱️', type: 'strength', text: '<strong>Cabe em ~45 min:</strong> aquecimento rápido + mobilidade da coluna → 4 bi-sets → soltura. <strong>Com pouco tempo, faça 3 voltas</strong> em todos os bi-sets. Tudo no mesmo lugar: termina um exercício e faz o par ali do lado.' },
+  { icon: '⏱️', type: 'strength', text: '<strong>Cabe em ~45 min:</strong> aquecimento rápido + mobilidade da coluna → 4 bi-sets → soltura. <strong>Padrão: 3 voltas</strong> em todos os bi-sets; sobrou tempo e energia? Faça a 4ª volta só nos Bi-Sets 1 e 2. Tudo no mesmo lugar: termina um exercício e faz o par ali do lado.' },
   { icon: '📅', type: 'strength', text: '<strong>Dias:</strong> o padrão é Seg · Qua · Sex (com um dia de descanso entre os treinos). Toque na ⚙️ pra escolher os seus 3 dias — o Domingo continua liberado.' },
   { icon: '📈', type: 'strength', text: '<strong>Cargas:</strong> abra o exercício pra ver a carga sugerida (tirada do que você anotou no Mix#7). Teste, anote no campo kg e, se fechar as 12 com boa técnica, sobe um pouco na semana seguinte.' },
   { icon: '🥩', type: 'assessment', text: '<strong>Proteína continua importando:</strong> alvo de ~1,6 g de proteína por kg de peso por dia, alinhado com a sua nutricionista. É ela que transforma o treino de força em massa magra.' },
@@ -413,18 +413,39 @@ const V = {
   abdomSupraSolo: 'https://vd.mfitpersonal.com.br/780/mp4/780.mp4',
   prancha: 'https://vd.mfitpersonal.com.br/852/mp4/852.mp4',
   pranchaLateralBaixa: 'https://vd.mfitpersonal.com.br/181/mp4/181.mp4',
-  pranchaLateralAlta: 'https://vd.mfitpersonal.com.br/182/mp4/182.mp4',
 };
 
-const REPS = '3-4 séries (com pouco tempo, faça 3 voltas) · 9-12 reps · descanso 60-90s entre as voltas';
+const REPS = '3 séries (4ª volta opcional se sobrar tempo) · 9-12 reps · descanso 60-90s entre as voltas';
 const REPS3 = '3 séries · 9-12 reps · descanso 60s entre as voltas';
 
 // ─── Blocos compartilhados (Full Body: perna, peito e costas todo dia → o mesmo aquecimento serve os 3) ───
 // Regra 23: articular + séries leves dos músculos do dia. Sem esteira/bike no começo.
-const AQUECIMENTO = {
+const AQUEC_A = {
   type: 'warmup', label: 'Aquecimento',
   title: 'Articular + Séries Leves', duration: '~3 min',
-  meta: 'Aquece fazendo o que vai treinar, só que leve: quadril, ombro, peito e glúteo. Nada de esteira/bike no começo. Depois, a 1ª volta do Bi-Set 1 e do Bi-Set 2 é com metade da carga — é o aquecimento de peito, costas e perna.',
+  meta: 'Aquece fazendo o que vai treinar, só que leve: quadril, ombro, peito e glúteo. Nada de esteira/bike no começo. Depois: 1ª volta do Bi-Set 1 (peito) e do Bi-Set 2 (perna e ombro) com metade da carga; no Bi-Set 3, 1 série de 12 na Remada com metade da carga antes da 1ª volta (costas).',
+  exercises: [
+    { name: 'Mobilidade de Quadril I', muscle: 'Quadril / Pernas', duration: '1x10/lado', equipment: 'Nenhum (segure num apoio)', tip: 'Segure num apoio e balance a perna pra frente e pra trás com controle, sem jogar a lombar. 10 de cada lado.', video: V.mobQuadril1 },
+    { name: 'Mobilidade de Ombro I', muscle: 'Ombros', duration: '1x10', equipment: 'Nenhum', tip: 'Braços estendidos, círculos amplos e controlados. 10 pra frente, 10 pra trás.', video: V.mobOmbro1 },
+    { name: 'Flexão de Braços na Parede', muscle: 'Peito / Ombro', duration: '1x12', equipment: 'Parede', tip: 'Mãos na parede na altura do peito, corpo reto e abdômen firme. Leve — só acorda o peito pro supino.', video: V.flexaoParede },
+    { name: 'Ativação de Glúteo com Elevação Pélvica', muscle: 'Glúteos', duration: '1x12', equipment: 'Colchonete', tip: 'Deitada, pés no chão. Sobe o quadril contraindo o glúteo e desce devagar. Sem arquear a lombar no alto.', video: V.ativacaoGluteo },
+  ]
+};
+const AQUEC_B = {
+  type: 'warmup', label: 'Aquecimento',
+  title: 'Articular + Séries Leves', duration: '~3 min',
+  meta: 'Aquece fazendo o que vai treinar, só que leve: quadril, ombro, peito e glúteo. Nada de esteira/bike no começo. Depois: 1ª volta do Bi-Set 1 (peito) e do Bi-Set 2 (perna) com metade da carga; no Bi-Set 3, 1 série de 12 na Puxada com metade da carga antes da 1ª volta (costas).',
+  exercises: [
+    { name: 'Mobilidade de Quadril I', muscle: 'Quadril / Pernas', duration: '1x10/lado', equipment: 'Nenhum (segure num apoio)', tip: 'Segure num apoio e balance a perna pra frente e pra trás com controle, sem jogar a lombar. 10 de cada lado.', video: V.mobQuadril1 },
+    { name: 'Mobilidade de Ombro I', muscle: 'Ombros', duration: '1x10', equipment: 'Nenhum', tip: 'Braços estendidos, círculos amplos e controlados. 10 pra frente, 10 pra trás.', video: V.mobOmbro1 },
+    { name: 'Flexão de Braços na Parede', muscle: 'Peito / Ombro', duration: '1x12', equipment: 'Parede', tip: 'Mãos na parede na altura do peito, corpo reto e abdômen firme. Leve — só acorda o peito pro supino.', video: V.flexaoParede },
+    { name: 'Ativação de Glúteo com Elevação Pélvica', muscle: 'Glúteos', duration: '1x12', equipment: 'Colchonete', tip: 'Deitada, pés no chão. Sobe o quadril contraindo o glúteo e desce devagar. Sem arquear a lombar no alto.', video: V.ativacaoGluteo },
+  ]
+};
+const AQUEC_C = {
+  type: 'warmup', label: 'Aquecimento',
+  title: 'Articular + Séries Leves', duration: '~3 min',
+  meta: 'Aquece fazendo o que vai treinar, só que leve: quadril, ombro, peito e glúteo. Nada de esteira/bike no começo. Depois: 1ª volta do Bi-Set 1 (peito) e do Bi-Set 2 (perna e costas) com metade da carga.',
   exercises: [
     { name: 'Mobilidade de Quadril I', muscle: 'Quadril / Pernas', duration: '1x10/lado', equipment: 'Nenhum (segure num apoio)', tip: 'Segure num apoio e balance a perna pra frente e pra trás com controle, sem jogar a lombar. 10 de cada lado.', video: V.mobQuadril1 },
     { name: 'Mobilidade de Ombro I', muscle: 'Ombros', duration: '1x10', equipment: 'Nenhum', tip: 'Braços estendidos, círculos amplos e controlados. 10 pra frente, 10 pra trás.', video: V.mobOmbro1 },
@@ -457,15 +478,15 @@ const RELAX_FINAL = {
 
 // ═════════ TREINO A — FULL BODY 1 (peito · perna/glúteo · ombro · costas · core · posterior · bíceps) ═════════
 const TREINO_A = [
-  AQUECIMENTO,
+  AQUEC_A,
   MOBILIDADE_COLUNA,
   {
     type: 'lift', label: 'Bi-Set 1',
-    title: 'Supino Máquina Inclinado (Pegada Neutra) ↔ Prancha Isometrica Lateral Alta', duration: REPS,
+    title: 'Supino Máquina Inclinado (Pegada Neutra) ↔ Prancha Isometrica Lateral Baixa', duration: REPS,
     meta: '1ª volta com METADE da carga (aquecimento do peito). Peito na máquina + core lateral no colchonete ao lado. Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Supino Máquina Inclinado (Pegada Neutra)', muscle: 'Peitoral superior', duration: '3-4x9-12', equipment: 'Máquina de supino inclinado', tip: 'Costas e lombar coladas no encosto, empurra sem travar o cotovelo e volta devagar até sentir o peito alongar.', video: V.supinoMaqInclNeutra, carga: '25 a 30 kg (no supino máquina reto você anotou 35) — teste e ajuste' },
-      { name: 'Prancha Isometrica Lateral Alta', muscle: 'Core lateral', duration: '3-4x 20-30s cada lado', equipment: 'Colchonete (no chão, do lado)', tip: 'Apoio na MÃO, braço estendido embaixo do ombro, corpo em linha e quadril alto. Pesou no ombro? Faz no antebraço.', video: V.pranchaLateralAlta, carga: 'Peso do corpo' },
+      { name: 'Supino Máquina Inclinado (Pegada Neutra)', muscle: 'Peitoral superior', duration: '3x9-12 (+1 opcional)', equipment: 'Máquina de supino inclinado', tip: 'Costas e lombar coladas no encosto, empurra sem travar o cotovelo e volta devagar até sentir o peito alongar.', video: V.supinoMaqInclNeutra, carga: '25 a 30 kg (no supino máquina reto você anotou 35) — teste e ajuste' },
+      { name: 'Prancha Isometrica Lateral Baixa', muscle: 'Core lateral', duration: '3x 20-30s cada lado (+1 opcional)', equipment: 'Colchonete (no chão, do lado)', tip: 'Apoio no ANTEBRAÇO (cotovelo embaixo do ombro), corpo em linha, quadril alto. Respira normal.', video: V.pranchaLateralBaixa, carga: 'Peso do corpo' },
     ]
   },
   {
@@ -473,16 +494,16 @@ const TREINO_A = [
     title: 'Leg Press 45 Pés Afastados ↔ Desenvolvimento Sentado com Halteres (Pegada Neutra)', duration: REPS,
     meta: '1ª volta com METADE da carga (aquecimento da perna). Perna na máquina + ombro sentada num banco COM ENCOSTO ao lado. Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Leg Press 45 Pés Afastados', muscle: 'Glúteos / Quadríceps / Adutores', duration: '3-4x9-12', equipment: 'Leg Press 45°', tip: 'Pés mais abertos e um pouco mais altos na plataforma, pontas levemente pra fora. Costas e lombar 100% apoiadas: desce só até onde o quadril não sai do banco.', video: V.legPress45PesAfastados, carga: '140 a 150 kg (no Leg Press 45 você anotou 160) — fechou as 12? sobe' },
-      { name: 'Desenvolvimento Sentado com Halteres (Pegada Neutra)', muscle: 'Ombros', duration: '3-4x9-12', equipment: 'Halteres + banco com encosto', tip: 'Palmas viradas uma pra outra, costas no encosto e abdômen firme. Sobe sem arquear a lombar e desce até a linha do queixo.', video: V.desenvSentadoNeutra, carga: '8 a 9 kg cada halter (no Arnold você anotou 8)' },
+      { name: 'Leg Press 45 Pés Afastados', muscle: 'Glúteos / Quadríceps / Adutores', duration: '3x9-12 (+1 opcional)', equipment: 'Leg Press 45°', tip: 'Pés mais abertos e um pouco mais altos na plataforma, pontas levemente pra fora. Costas e lombar 100% apoiadas: desce só até onde o quadril não sai do banco.', video: V.legPress45PesAfastados, carga: '140 a 150 kg (no Leg Press 45 você anotou 160) — fechou as 12? sobe' },
+      { name: 'Desenvolvimento Sentado com Halteres (Pegada Neutra)', muscle: 'Ombros', duration: '3x9-12 (+1 opcional)', equipment: 'Halteres + banco com encosto', tip: 'Palmas viradas uma pra outra, costas no encosto e abdômen firme. Sobe sem arquear a lombar e desce até a linha do queixo.', video: V.desenvSentadoNeutra, carga: '8 a 9 kg cada halter (no Arnold você anotou 8)' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 3',
     title: 'Remada Máquina (Pegada Neutra) ↔ Abdominal Supra Solo', duration: REPS3,
-    meta: 'Costas na máquina com o PEITO APOIADO (zero carga na lombar) + abdômen no colchonete ao lado. Descanso 60s ao fim do par.',
+    meta: 'ANTES da 1ª volta: 1 série de 12 na Remada com METADE da carga (aquecimento das costas). Costas na máquina com o PEITO APOIADO (zero carga na lombar) + abdômen no colchonete ao lado. Descanso 60s ao fim do par.',
     exercises: [
-      { name: 'Remada Máquina (Pegada Neutra)', muscle: 'Costas (meio / dorsal)', duration: '3x9-12', equipment: 'Máquina de remada com apoio de peito', tip: 'Peito colado no apoio, puxa as pegadas até a cintura fechando as escápulas e volta controlando. Não tira o peito do apoio.', video: V.remadaMaqNeutra, carga: '35 a 40 kg (na puxada você anotou 35-40) — teste e ajuste' },
+      { name: 'Remada Máquina (Pegada Neutra)', muscle: 'Costas (meio / dorsal)', duration: '3x9-12', equipment: 'Máquina de remada com apoio de peito', tip: 'Antes da 1ª volta, 1 série de 12 com metade da carga. Peito colado no apoio, puxa as pegadas até a cintura fechando as escápulas e volta controlando. Não tira o peito do apoio.', video: V.remadaMaqNeutra, carga: '35 a 40 kg (na puxada você anotou 35-40) — teste e ajuste' },
       { name: 'Abdominal Supra Solo', muscle: 'Abdômen', duration: '3x12', equipment: 'Colchonete', tip: 'Joelhos dobrados, pés no chão. Sobe só até tirar as escápulas do chão, lombar apoiada, sem puxar o pescoço.', video: V.abdomSupraSolo, carga: 'Peso do corpo' },
     ]
   },
@@ -500,15 +521,15 @@ const TREINO_A = [
 
 // ═════════ TREINO B — FULL BODY 2 (peito · core · quadríceps · ombro post. · costas · glúteo · tríceps · anti-rotação) ═════════
 const TREINO_B = [
-  AQUECIMENTO,
+  AQUEC_B,
   MOBILIDADE_COLUNA,
   {
     type: 'lift', label: 'Bi-Set 1',
     title: 'Peck Deck ↔ Prancha Isométrica', duration: REPS,
     meta: '1ª volta com METADE da carga (aquecimento do peito). Peito na máquina + core no colchonete ao lado. Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Peck Deck', muscle: 'Peitoral', duration: '3-4x9-12', equipment: 'Máquina peck deck (voador)', tip: 'Costas coladas no encosto, cotovelos levemente dobrados. Fecha os braços à frente apertando o peito e volta devagar, sem passar da linha do corpo.', video: V.peckDeck, carga: '25 a 30 kg — teste e ajuste' },
-      { name: 'Prancha Isométrica', muscle: 'Core', duration: '3-4x 30-40s', equipment: 'Colchonete (no chão, do lado)', tip: 'Cotovelos no chão, corpo em linha, abdômen e glúteo contraídos — quadril nem sobe nem cai. Respira normal.', video: V.prancha, carga: 'Peso do corpo' },
+      { name: 'Peck Deck', muscle: 'Peitoral', duration: '3x9-12 (+1 opcional)', equipment: 'Máquina peck deck (voador)', tip: 'Costas coladas no encosto, cotovelos levemente dobrados. Fecha os braços à frente apertando o peito e volta devagar, sem passar da linha do corpo.', video: V.peckDeck, carga: '25 a 30 kg — teste e ajuste' },
+      { name: 'Prancha Isométrica', muscle: 'Core', duration: '3x 30-40s (+1 opcional)', equipment: 'Colchonete (no chão, do lado)', tip: 'Cotovelos no chão, corpo em linha, abdômen e glúteo contraídos — quadril nem sobe nem cai. Respira normal.', video: V.prancha, carga: 'Peso do corpo' },
     ]
   },
   {
@@ -516,16 +537,16 @@ const TREINO_B = [
     title: 'Cadeira Extensora ↔ Crucifixo Inverso no Banco Inclinado', duration: REPS,
     meta: '1ª volta com METADE da carga (aquecimento da perna). Quadríceps na máquina + ombro de trás/postura de bruços no banco inclinado ao lado (peito apoiado). Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Cadeira Extensora', muscle: 'Quadríceps', duration: '3-4x9-12', equipment: 'Máquina extensora', tip: 'Costas apoiadas no encosto, sobe controlando e segura 1s em cima. Desce devagar.', video: V.cadeiraExt, carga: '80 a 85 kg (você anotou 82) — fechou as 12? sobe' },
-      { name: 'Crucifixo Inverso no Banco Inclinado', muscle: 'Deltoide posterior / Postura', duration: '3-4x12', equipment: 'Halteres leves + banco inclinado (ao lado da extensora)', tip: 'De bruços no banco, peito apoiado. Abre os braços pros lados até a linha dos ombros fechando as escápulas e desce devagar.', video: V.crucifixoInvBancoIncl, carga: '4 a 5 kg cada halter' },
+      { name: 'Cadeira Extensora', muscle: 'Quadríceps', duration: '3x9-12 (+1 opcional)', equipment: 'Máquina extensora', tip: 'Costas apoiadas no encosto, sobe controlando e segura 1s em cima. Desce devagar.', video: V.cadeiraExt, carga: '80 a 85 kg (você anotou 82) — fechou as 12? sobe' },
+      { name: 'Crucifixo Inverso no Banco Inclinado', muscle: 'Deltoide posterior / Postura', duration: '3x12 (+1 opcional)', equipment: 'Halteres leves + banco inclinado (ao lado da extensora)', tip: 'De bruços no banco, peito apoiado. Abre os braços pros lados até a linha dos ombros fechando as escápulas e desce devagar.', video: V.crucifixoInvBancoIncl, carga: '4 a 5 kg cada halter' },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 3',
     title: 'Puxada Articulada Aberta ↔ Elevação de Quadril apoiando banco nas costas', duration: REPS3,
-    meta: 'Costas na máquina + glúteo com halter apoiado num banco ao lado. Descanso 60s ao fim do par.',
+    meta: 'ANTES da 1ª volta: 1 série de 12 na Puxada com METADE da carga (aquecimento das costas). Costas na máquina + glúteo com halter apoiado num banco ao lado. Descanso 60s ao fim do par.',
     exercises: [
-      { name: 'Puxada Articulada Aberta', muscle: 'Costas (dorsal)', duration: '3x9-12', equipment: 'Puxada articulada (máquina)', tip: 'Sentada, peito aberto, puxa as pegadas pra baixo levando os cotovelos em direção ao corpo. Sem jogar o tronco pra trás.', video: V.puxadaArticulada, carga: '35 a 40 kg (na puxada você anotou 35-40)' },
+      { name: 'Puxada Articulada Aberta', muscle: 'Costas (dorsal)', duration: '3x9-12', equipment: 'Puxada articulada (máquina)', tip: 'Antes da 1ª volta, 1 série de 12 com metade da carga. Sentada, peito aberto, puxa as pegadas pra baixo levando os cotovelos em direção ao corpo. Sem jogar o tronco pra trás.', video: V.puxadaArticulada, carga: '35 a 40 kg (na puxada você anotou 35-40)' },
       { name: 'Elevação de Quadril apoiando banco nas costas', muscle: 'Glúteos', duration: '3x9-12', equipment: 'Banco + 1 halter (com toalha no quadril)', tip: 'Escápulas apoiadas no banco, halter sobre o quadril. Sobe até o tronco ficar alinhado com as coxas, segura 1s contraindo o glúteo e desce. No alto, costela pra baixo: não arqueia a lombar.', video: V.elevQuadrilBanco, carga: '16 a 20 kg de halter (na máquina você anotou 40) — ficou leve? sobe' },
     ]
   },
@@ -534,7 +555,7 @@ const TREINO_B = [
     title: 'Tríceps na Polia com Barra Reta ↔ Pallof Press', duration: REPS3,
     meta: 'Os dois no MESMO crossover: tríceps na polia alta, Pallof na polia na altura do peito. Descanso 60s ao fim do par.',
     exercises: [
-      { name: 'Tríceps na Polia com Barra Reta', muscle: 'Tríceps', duration: '3x9-12', equipment: 'Polia alta + barra reta', tip: 'Cotovelos colados no corpo, estende até o fim e volta devagar. Tronco parado, abdômen firme.', video: V.tricepsPoliaReta, carga: '25 a 30 kg (na corda você anotou 35; com barra mantém a técnica) — teste e ajuste' },
+      { name: 'Tríceps na Polia com Barra Reta', muscle: 'Tríceps', duration: '3x9-12', equipment: 'Polia alta + barra reta', tip: 'Cotovelos colados no corpo, estende até o fim e volta devagar. Tronco parado, abdômen firme.', video: V.tricepsPoliaReta, carga: '30 a 35 kg (na corda você anotou 35) — teste e ajuste' },
       { name: 'Pallof Press', muscle: 'Core (anti-rotação)', duration: '3x10 cada lado', equipment: 'Polia na altura do peito + pegador', tip: 'De lado pra polia, pés afastados, segura o pegador no peito e empurra os braços à frente. Segura 2s SEM deixar o tronco girar e volta. Ótimo pra estabilidade da coluna.', video: V.pallofPress, carga: '5 a 10 kg — teste e ajuste' },
     ]
   },
@@ -543,15 +564,15 @@ const TREINO_B = [
 
 // ═════════ TREINO C — FULL BODY 3 (peito · glúteo médio · perna · costas · ombro · core · adutor · bíceps) ═════════
 const TREINO_C = [
-  AQUECIMENTO,
+  AQUEC_C,
   MOBILIDADE_COLUNA,
   {
     type: 'lift', label: 'Bi-Set 1',
     title: 'Supino Reto com Halteres ↔ Abdução de Quadril Máquina com Corpo a Frente', duration: REPS,
     meta: '1ª volta com METADE da carga (aquecimento do peito). Peito com halteres num banco ao lado da abdutora + glúteo médio na máquina (segmentos alternados). Descanso 60-90s ao fim do par.',
     exercises: [
-      { name: 'Supino Reto com Halteres', muscle: 'Peitoral', duration: '3-4x9-12', equipment: 'Halteres + banco reto (ao lado da abdutora)', tip: 'Pés firmes no chão (ou no banco, se a lombar arquear), escápulas encaixadas. Desce os halteres até a linha do peito e empurra.', video: V.supinoRetoHalteres, carga: '10 a 12 kg cada halter (no supino inclinado você anotou 10)' },
-      { name: 'Abdução de Quadril Máquina com Corpo a Frente', muscle: 'Glúteo médio / Glúteo máximo', duration: '3-4x12', equipment: 'Máquina abdutora', tip: 'Sentada, inclina o tronco à frente com a coluna RETA (dobra no quadril, não nas costas), mãos apoiadas. Abre as pernas contraindo o glúteo e volta devagar.', video: V.abducaoMaqFrente, carga: '45 a 50 kg (na abdução normal você anotou 55) — teste e ajuste' },
+      { name: 'Supino Reto com Halteres', muscle: 'Peitoral', duration: '3x9-12 (+1 opcional)', equipment: 'Halteres + banco reto (ao lado da abdutora)', tip: 'Pés firmes no chão (ou no banco, se a lombar arquear), escápulas encaixadas. Desce os halteres até a linha do peito e empurra.', video: V.supinoRetoHalteres, carga: '10 a 12 kg cada halter (no supino inclinado você anotou 10)' },
+      { name: 'Abdução de Quadril Máquina com Corpo a Frente', muscle: 'Glúteo médio / Glúteo máximo', duration: '3x12 (+1 opcional)', equipment: 'Máquina abdutora', tip: 'Sentada, inclina o tronco à frente com a coluna RETA (dobra no quadril, não nas costas), mãos apoiadas. Abre as pernas contraindo o glúteo e volta devagar.', video: V.abducaoMaqFrente, carga: '45 a 50 kg (na abdução normal você anotou 55) — teste e ajuste' },
     ]
   },
   {
