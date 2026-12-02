@@ -380,7 +380,7 @@ const WEEKLY_GOALS = [
   { icon: '🎯', type: 'strength', text: '<strong>Ciclo 7 — divisão nova: 5 treinos diferentes (A·B·C·D·E).</strong> Objetivo agora é ganhar massa, com ênfase em glúteos, abdômen e braços. Cada grupo ganha um dia inteiro pra ele.' },
   { icon: '🍑', type: 'strength', text: '<strong>Glúteo 2x na semana</strong> (A e E, e ainda o glúteo médio no C) · <strong>braços 2x</strong> (tríceps no B e no E, bíceps no D e no E) · <strong>abdômen todo dia</strong>, dentro dos pares.' },
   { icon: '📈', type: 'strength', text: '<strong>A pirâmide continua, mais pesada:</strong> nos exercícios SOLO são 4 séries de 12 → 10 → 8 → 8, subindo a carga até a 3ª e repetindo a pesada na 4ª. Nos pares, 3 séries de 12 → 10 → 8. Termina cada série sentindo que faria só mais 1 ou 2.' },
-  { icon: '⏱️', type: 'assessment', text: '<strong>Como fica o tempo:</strong> aquecimento + mobilidade ~6 min → treino de peso ~30–38 min → bike 20 min → soltura ~2 min. No seu ritmo, de 1h15 a 1h30. Descanso de 2 min nos solos (no descanso, solta a parte do corpo que não está treinando) e 60–90s ao fim de cada par.' },
+  { icon: '⏱️', type: 'assessment', text: '<strong>Como fica o tempo (contado série por série):</strong> aquecimento + mobilidade ~6 min → treino de peso ~31–35 min (2 solos de ~9–10 min + 2 pares de ~7–9 min) → bike 20 min → soltura ~2 min = <strong>~1h a 1h05</strong> no relógio. Com anotação de carga e uma olhada nos vídeos, fica perto de 1h15. Descanso de 2 min nos solos (no descanso, solta a parte do corpo que não está treinando) e 60–90s ao fim de cada par.' },
   { icon: '🌅', type: 'assessment', text: '<strong>Dia de cansaço:</strong> faz o treino inteiro, mas na 4ª série repete a carga da 2ª. Treino feito com carga menor vale mais que treino pulado.' },
   { icon: '🛡️', type: 'assessment', text: '<strong>Proteções de sempre:</strong> extensora só parada (isometria), leg press até ~90°, nada de salto · antebraços na vertical no supino e no desenvolvimento, tríceps só na polia.' },
   { icon: '🚴', type: 'assessment', text: '<strong>Aula de bike (seg, qua, sex):</strong> ela entra no lugar dos 20 min de bike, não soma. Pedala ~20–25 min da aula em carga moderada e encerra: o foco agora é a musculação.' },
@@ -422,8 +422,6 @@ const V = {
   desenvMaqNeutra: 'https://vd.mfitpersonal.com.br/507/mp4/507.mp4',
   elevLateral: 'https://vd.mfitpersonal.com.br/131/mp4/131.mp4',
   tricepsBarraReta: 'https://vd.mfitpersonal.com.br/415/mp4/415.mp4',
-  tricepsUniNeutra: 'https://vd.mfitpersonal.com.br/429/mp4/429.mp4',
-  abdSupraCordaPolia: 'https://vd.mfitpersonal.com.br/443/mp4/443.mp4',
   legPress45: 'https://vd.mfitpersonal.com.br/495/mp4/495.mp4',
   cadeiraExt: 'https://vd.mfitpersonal.com.br/504/mp4/504.mp4',
   pantUniStep: 'https://vd.mfitpersonal.com.br/264/mp4/264.mp4',
@@ -431,8 +429,6 @@ const V = {
   cadeiraFlexora: 'https://vd.mfitpersonal.com.br/502/mp4/502.mp4',
   aducaoMaquina: 'https://vd.mfitpersonal.com.br/514/mp4/514.mp4',
   canivetaAlt: 'https://vd.mfitpersonal.com.br/771/mp4/771.mp4',
-  abducaoPolia: 'https://vd.mfitpersonal.com.br/455/mp4/455.mp4',
-  prancha: 'https://vd.mfitpersonal.com.br/852/mp4/852.mp4',
   puxadaNeutraH: 'https://vd.mfitpersonal.com.br/570/mp4/570.mp4',
   pulloverHalteres: 'https://vd.mfitpersonal.com.br/206/mp4/206.mp4',
   abdInfraElevQuadril: 'https://vd.mfitpersonal.com.br/4/mp4/4.mp4',
@@ -590,7 +586,7 @@ const SOLO_B_1 = {
   title: 'Supino Reto com Barra Reta', duration: '4x 12·10·8·8 · Descanso 2 min',
   meta: 'O principal do peito, sozinho, com barra (estação fixa, por isso fica solo). No descanso: balanço de perna e mobilidade de quadril em pé.',
   exercises: [
-    { name: 'Supino Reto com Barra Reta', muscle: 'Peitoral', duration: '4x 12·10·8·8', equipment: 'Barra + banco com suporte', tip: 'Pegada um pouco mais aberta que os ombros, sem fechar demais: ANTEBRAÇOS NA VERTICAL embaixo (poupa o cotovelo). Escápulas encaixadas, desce controlando até o peito e empurra. Nas séries pesadas, peça pra alguém ficar perto. ' + PIR4, video: V.supinoRetoBarra, carga: '20 → 25 → 30 → 30 kg (barra + anilhas)' },
+    { name: 'Supino Reto com Barra Reta', muscle: 'Peitoral', duration: '4x 12·10·8·8', equipment: 'Barra + banco com suporte', tip: 'Pegada um pouco mais aberta que os ombros, sem fechar demais: ANTEBRAÇOS NA VERTICAL embaixo (poupa o cotovelo). Escápulas encaixadas, desce controlando até o peito e empurra. Nas séries pesadas, peça pra alguém ficar perto. Se o cotovelo incomodar: troque por Supino Reto com Halteres (pegada neutra) ou Supino Máquina. ' + PIR4, video: V.supinoRetoBarra, carga: '25 → 27,5 → 30 → 30 kg (barra + anilhas)' },
   ]
 };
 
@@ -620,16 +616,6 @@ const BISET_B_2 = {
   exercises: [
     { name: 'Elevação Lateral com Halteres', muscle: 'Ombros (lateral)', duration: '3x 12·10·8', equipment: 'Halteres (ao lado da polia)', tip: 'Cotovelos levemente dobrados, sobe até a altura do ombro, sem balançar o tronco. Desce devagar. ' + PIR3, video: V.elevLateral, carga: '3 → 4 → 5 kg cada halter' },
     { name: 'Tríceps na Polia com Barra Reta', muscle: 'Tríceps', duration: '3x 12·10·8', equipment: 'Polia alta + barra reta', tip: 'Cotovelos colados no corpo e parados, só o antebraço se move. Estende até embaixo sem travar. Se incomodar o cotovelo, troca pela corda. ' + PIR3, video: V.tricepsBarraReta, carga: '12,5 → 15 → 17,5 kg' },
-  ]
-};
-
-const BISET_B_3 = {
-  type: 'lift', label: 'Bi-Set 3',
-  title: 'Triceps Unilateral na Polia Alta (Pegada Neutra) ↔ Abdominal Supra com Corda na Polia no Chão', duration: '3x 12·10·8 cada braço / 15 · Sem descanso no par',
-  meta: 'Tríceps + abdômen com carga, na MESMA polia (só troca o pegador pela corda). Descanso 60s ao fim do par.',
-  exercises: [
-    { name: 'Triceps Unilateral na Polia Alta (Pegada Neutra)', muscle: 'Tríceps', duration: '3x 12·10·8 cada braço', equipment: 'Polia alta + pegador', tip: 'Um braço de cada vez, cotovelo colado no corpo e parado. Estende até embaixo e volta devagar. ' + PIR3, video: V.tricepsUniNeutra, carga: '5 → 7,5 → 7,5 kg' },
-    { name: 'Abdominal Supra com Corda na Polia no Chão', muscle: 'Abdômen', duration: '3x15', equipment: 'Mesma polia + corda + colchonete', tip: 'Deitada com a cabeça pro lado da polia, segura a corda ao lado da cabeça e enrola o tronco contraindo o abdômen. O braço só segura: quem puxa é a barriga.', video: V.abdSupraCordaPolia, carga: '10 → 15 kg' },
   ]
 };
 
@@ -701,16 +687,6 @@ const BISET_C_2 = {
   exercises: [
     { name: 'Adução de Quadril Máquina', muscle: 'Adutores', duration: '3x 12·10·8', equipment: 'Máquina adutora', tip: 'Fecha as pernas controlando, segura 1 segundo e abre devagar, sem deixar o peso bater. ' + PIR3, video: V.aducaoMaquina, carga: '30 → 35 → 40 kg' },
     { name: 'Abdominal Canivete Alternado', muscle: 'Abdômen', duration: '3x 12/lado', equipment: 'Colchonete', tip: 'Deitada, sobe o tronco e uma perna ao mesmo tempo, mão em direção ao pé. Alterna os lados, lombar firme no chão.', video: V.canivetaAlt, carga: 'Peso do corpo' },
-  ]
-};
-
-const BISET_C_3 = {
-  type: 'lift', label: 'Bi-Set 3',
-  title: 'Abdução de Quadril na Polia Baixa Unilateral ↔ Prancha Isométrica', duration: '3x 12·10·8 cada perna / 30–40s · Sem descanso no par',
-  meta: 'Glúteo médio + core. Colchonete ao lado da polia. Descanso 60s ao fim do par.',
-  exercises: [
-    { name: 'Abdução de Quadril na Polia Baixa Unilateral', muscle: 'Glúteo médio', duration: '3x 12·10·8 cada perna', equipment: 'Polia baixa + caneleira', tip: 'De lado pra polia, caneleira na perna de fora. Leva a perna pro lado sem inclinar o tronco, segura 1 segundo e volta devagar. ' + PIR3, video: V.abducaoPolia, carga: '5 → 7,5 → 10 kg' },
-    { name: 'Prancha Isométrica', muscle: 'Core', duration: '3x 30–40s', equipment: 'Colchonete', tip: 'Nos antebraços, corpo em linha reta, abdômen e glúteo contraídos. Sem deixar o quadril cair.', video: V.prancha, carga: 'Peso do corpo' },
   ]
 };
 
@@ -868,8 +844,8 @@ const SOLTURA_E = {
 };
 
 const TREINO_A = [ ARTIC_INF, AQUEC_A, MOB_A, SOLO_A_1, BISET_A_1, SOLO_A_2, BISET_A_2, CARDIO_BIKE, SOLTURA_A ];
-const TREINO_B = [ ARTIC_SUP, AQUEC_B, MOB_B, SOLO_B_1, BISET_B_1, SOLO_B_2, BISET_B_2, BISET_B_3, CARDIO_BIKE, SOLTURA_B ];
-const TREINO_C = [ ARTIC_INF, AQUEC_C, MOB_C, SOLO_C_1, BISET_C_1, SOLO_C_2, BISET_C_2, BISET_C_3, CARDIO_BIKE, SOLTURA_C ];
+const TREINO_B = [ ARTIC_SUP, AQUEC_B, MOB_B, SOLO_B_1, BISET_B_1, SOLO_B_2, BISET_B_2, CARDIO_BIKE, SOLTURA_B ];
+const TREINO_C = [ ARTIC_INF, AQUEC_C, MOB_C, SOLO_C_1, BISET_C_1, SOLO_C_2, BISET_C_2, CARDIO_BIKE, SOLTURA_C ];
 const TREINO_D = [ ARTIC_SUP, AQUEC_D, MOB_D, SOLO_D_1, BISET_D_1, SOLO_D_2, BISET_D_2, CARDIO_BIKE, SOLTURA_D ];
 const TREINO_E = [ ARTIC_MISTO, AQUEC_E, MOB_E, SOLO_E_1, BISET_E_1, SOLO_E_2, BISET_E_2, CARDIO_BIKE, SOLTURA_E ];
 
