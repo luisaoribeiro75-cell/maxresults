@@ -304,7 +304,7 @@
       <div class="progress-label" id="progressLabel">0%</div>
     </div>
   </div>
-  <div class="rec-topo" style="margin:12px 0 4px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(251,191,36,.08));border:1px solid rgba(245,158,11,.45)"><div style="font-weight:800;font-size:15px;line-height:1.35">Treino de recesso · 21/12 a 04/01 · em casa · 3x por semana</div><div style="margin-top:6px;font-size:14px;line-height:1.4;opacity:.9">Poucos exercícios, corpo inteiro, tudo com o que você tem em casa. Em 05/01 a gente volta pro presencial.</div></div>
+  <div class="rec-topo" style="margin:12px 0 4px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(251,191,36,.08));border:1px solid rgba(245,158,11,.45)"><div style="font-weight:800;font-size:15px;line-height:1.35">Treino de recesso · 21/12 a 04/01 · em casa · Seg, Ter, Qui e Sex</div><div style="margin-top:6px;font-size:14px;line-height:1.4;opacity:.9">Sozinho, carga moderada e capricho no movimento. Toda sessão fecha com uma música do MaxCycle #2 na bike. Em 05/01 a gente volta pro presencial.</div></div>
   <div class="week-goal" id="weekGoal"></div>
   <nav class="day-switcher" id="daySwitcher"></nav>
   <button class="start-btn" id="startBtn" onclick="startSession()">▶ Iniciar Treino</button>
@@ -345,48 +345,66 @@
 <script>
 const ATHLETE = 'Ricardo';
 const WEEKLY_GOALS = [
-  { icon: '🏠', type: 'strength', text: '<strong>Treino de recesso (21/12 a 04/01) — em casa, Full Body 3x/semana:</strong> A, B e C, um em cada dia (sugestão: seg, qua e sex). Cada treino tem o corpo inteiro: perna, empurrar, puxar e abdômen. Só barra, anilhas, halteres, banco, argolas e barra fixa.' },
-  { icon: '⏱️', type: 'assessment', text: '<strong>Cada treino:</strong> ~40 min de musculação (aquecimento com os próprios exercícios + 1 exercício pesado sozinho + 2 bi-sets + soltura) e <strong>20 min de cardio</strong> no fim, começando leve. Dia corrido? Faz a musculação e o cardio em outro horário do mesmo dia.' },
-  { icon: '🔁', type: 'strength', text: '<strong>Como fazer:</strong> no pesado sozinho, descansa 90s alongando. No bi-set, faz um exercício e já emenda o outro; descansa no fim e repete. Feriado no dia do treino? Use "Adiar pra amanhã".' },
-  { icon: '💪', type: 'strength', text: '<strong>Progressão:</strong> fechou todas as repetições com folga? Na próxima vez sobe o peso, ou nas argolas/barra fixa deixa mais difícil como está na dica. Anota a carga no campo kg de cada exercício.' },
-  { icon: '💡', type: 'strength', text: '<strong>Carga sugerida:</strong> é uma referência — pode variar conforme os seus halteres e anilhas. Teste e ajuste conforme a sua execução.' },
+  { icon: '🏠', type: 'strength', text: '<strong>Recesso (21/12 a 04/01) em casa, 4 dias:</strong> Seg PEITO · Ter PERNA + OMBROS · <strong>Qua descanso</strong> · Qui COSTAS + ABDÔMEN · Sex BÍCEPS + TRÍCEPS. Feriado no dia? Use "Adiar pra amanhã".' },
+  { icon: '🏋️', type: 'strength', text: '<strong>Como é cada treino:</strong> aquecimento com os próprios exercícios, mobilidade, um bi-set, um exercício sozinho alternado com mobilidade no descanso, outro bi-set e um finalizador. Tudo em 4 séries. No fim, 1 música do <strong>MaxCycle #2</strong> na bike.' },
+  { icon: '⚖️', type: 'assessment', text: '<strong>Você vai treinar sozinho: carga MODERADA.</strong> Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim. Grande amplitude e velocidade lenta.' },
+  { icon: '💡', type: 'strength', text: '<strong>Carga sugerida:</strong> é uma referência — pode variar conforme os seus halteres e anilhas. Teste e anote no campo kg de cada exercício.' },
 ];
 
 const V = {
+  // MaxCycle #2 — vídeos Bunny (coreografia na tela), recebidos 21/12/2026
+  maxcycle3: 'https://iframe.mediadelivery.net/embed/655450/024af797-b3be-4879-b52a-555e13219daf',
+  maxcycle4: 'https://iframe.mediadelivery.net/embed/655450/e9d025c6-6b8e-4ca0-accc-09a460f8edbc',
+  maxcycle6: 'https://iframe.mediadelivery.net/embed/655450/894a0b93-cdbc-45e7-88a5-5c232fe51618',
+  maxcycle7: 'https://iframe.mediadelivery.net/embed/655450/19418ed6-df0f-48fe-a729-acdb5a6c6f74',
+  cossackSquat: 'https://iframe.mediadelivery.net/embed/655450/dde90172-ec56-4bff-9e16-faec58244aaf',
   balanco: 'https://d2vfutiy2j6sqj.cloudfront.net/13341/mp4/d508q2wlkh_opt.mp4',
   giros: 'https://d2vfutiy2j6sqj.cloudfront.net/13341/mp4/8d76rg3vbsm_opt.mp4',
   handToToes: 'https://player.mediadelivery.net/play/655450/4da9137c-0986-45e3-a1da-4d532732f48f',
-  agachHalteres: 'https://vd.mfitpersonal.com.br/40/mp4/40.mp4',
+  crossover: 'https://vd.mfitpersonal.com.br/382/mp4/382.mp4',
+  supinoRetoBarra: 'https://vd.mfitpersonal.com.br/203/mp4/203.mp4',
+  supinoInclHalter: 'https://vd.mfitpersonal.com.br/195/mp4/195.mp4',
+  crucifixoIncl: 'https://vd.mfitpersonal.com.br/196/mp4/196.mp4',
   supinoRetoHalter: 'https://vd.mfitpersonal.com.br/201/mp4/201.mp4',
-  serrote: 'https://vd.mfitpersonal.com.br/210/mp4/210.mp4',
-  ringDips: 'https://iframe.mediadelivery.net/embed/655450/46f2f112-b88e-455a-87e9-ac36aa40ccef',
-  ringRow: 'https://iframe.mediadelivery.net/embed/655450/867acd79-515d-462f-8a90-7557dc91453d',
-  abdRemador: 'https://vd.mfitpersonal.com.br/8/mp4/8.mp4',
-  barraFixa: 'https://vd.mfitpersonal.com.br/543/mp4/543.mp4',
-  stiffHalter: 'https://vd.mfitpersonal.com.br/267/mp4/267.mp4',
-  stiffBarra: 'https://vd.mfitpersonal.com.br/265/mp4/265.mp4',
-  desenvNeutra: 'https://vd.mfitpersonal.com.br/155/mp4/155.mp4',
-  roscaBarraReta: 'https://vd.mfitpersonal.com.br/113/mp4/113.mp4',
-  prancha: 'https://vd.mfitpersonal.com.br/852/mp4/852.mp4',
   flexao: 'https://vd.mfitpersonal.com.br/238/mp4/238.mp4',
+  agachHalteres: 'https://vd.mfitpersonal.com.br/40/mp4/40.mp4',
+  desenvNeutra: 'https://vd.mfitpersonal.com.br/155/mp4/155.mp4',
   bulgaroHalteres: 'https://d2vfutiy2j6sqj.cloudfront.net/1/mp4/50mggo875mq_opt.mp4',
+  stiffHalter: 'https://vd.mfitpersonal.com.br/267/mp4/267.mp4',
   elevLateral: 'https://vd.mfitpersonal.com.br/131/mp4/131.mp4',
-  corridaEstac: 'https://vd.mfitpersonal.com.br/812/mp4/812.mp4',
-  polichinelo: 'https://vd.mfitpersonal.com.br/360/mp4/360.mp4',
+  pantStepUni: 'https://vd.mfitpersonal.com.br/264/mp4/264.mp4',
+  barraFixa: 'https://vd.mfitpersonal.com.br/543/mp4/543.mp4',
+  ringRow: 'https://iframe.mediadelivery.net/embed/655450/867acd79-515d-462f-8a90-7557dc91453d',
+  remadaCurvadaBarra: 'https://vd.mfitpersonal.com.br/217/mp4/217.mp4',
+  serrote: 'https://vd.mfitpersonal.com.br/210/mp4/210.mp4',
+  abdInfra: 'https://vd.mfitpersonal.com.br/332/mp4/332.mp4',
+  prancha: 'https://vd.mfitpersonal.com.br/852/mp4/852.mp4',
+  abdRemador: 'https://vd.mfitpersonal.com.br/8/mp4/8.mp4',
+  roscaBarraReta: 'https://vd.mfitpersonal.com.br/113/mp4/113.mp4',
+  tricepsTestaHalter: 'https://vd.mfitpersonal.com.br/139/mp4/139.mp4',
+  ringDips: 'https://iframe.mediadelivery.net/embed/655450/46f2f112-b88e-455a-87e9-ac36aa40ccef',
+  roscaMartelo: 'https://vd.mfitpersonal.com.br/106/mp4/106.mp4',
+  tricepsFrances: 'https://vd.mfitpersonal.com.br/137/mp4/137.mp4',
+  bicepsElastico: 'https://vd.mfitpersonal.com.br/656/mp4/656.mp4',
+  mobOmbros: 'https://vd.mfitpersonal.com.br/v2/1172/mp4/1172_opt.mp4',
+  mobOmbroTriceps: 'https://vd.mfitpersonal.com.br/v2/1174/mp4/1174_opt.mp4',
+  mobBiceps: 'https://vd.mfitpersonal.com.br/v2/1173/mp4/1173_opt.mp4',
+  mobQuadril: 'https://vd.mfitpersonal.com.br/v2/1062/mp4/1062_opt.mp4',
   alongPeitoral: 'https://vd.mfitpersonal.com.br/v2/1168/mp4/1168_opt.mp4',
   alongPosterior: 'https://vd.mfitpersonal.com.br/91/mp4/91.mp4',
   alongQuadriceps: 'https://vd.mfitpersonal.com.br/90/mp4/90.mp4',
   alongGluteos: 'https://vd.mfitpersonal.com.br/83/mp4/83.mp4',
   alongDorsal: 'https://vd.mfitpersonal.com.br/95/mp4/95.mp4',
   alongOmbroTriceps: 'https://vd.mfitpersonal.com.br/v2/1176/mp4/1176_opt.mp4',
+  alongPanturrilha: 'https://vd.mfitpersonal.com.br/764/mp4/764.mp4',
 };
 
-// ═══════════ TREINO A — Agachamento + Empurrar ═══════════
+// ═══════════ SEG — PEITO ═══════════
 const TREINO_A = [
   {
     type: 'warmup', label: 'Aquecimento Articular',
     title: 'Balanço + Giros', duration: '1x12 cada · ~1,5 min',
-    meta: 'Solta quadril e ombro. Nada de corrida no começo: o aquecimento é com os próprios exercícios do dia.',
+    meta: 'Solta ombro e quadril. O aquecimento é com os exercícios do dia, nada de bike no começo.',
     exercises: [
       { name: 'Balanço Frontal das Pernas', muscle: 'Quadril / Pernas', duration: '1x12', equipment: 'Nenhum', tip: 'Segure num apoio e balance a perna pra frente e pra trás com controle. 12 cada lado.', video: V.balanco },
       { name: 'Giros dos Braços', muscle: 'Ombros', duration: '1x12', equipment: 'Nenhum', tip: 'Braços estendidos, círculos amplos. 12 pra frente, 12 pra trás.', video: V.giros },
@@ -394,76 +412,83 @@ const TREINO_A = [
   },
   {
     type: 'warmup', label: 'Aquecimento Muscular',
-    title: 'Agachamento + Supino + Serrote (leve)', duration: '1x12 leve cada · ~3 min',
-    meta: 'Os mesmos exercícios do dia com carga leve. É aqui que o corpo aquece.',
+    title: 'Supino com a barra + Crossover leve', duration: '1 série leve cada · ~3 min',
+    meta: 'Os exercícios do dia com carga leve. É aqui que o peito aquece.',
     exercises: [
-      { name: 'Agachamento com Halteres', muscle: 'Quadríceps / Glúteos', duration: '1x12 leve', equipment: 'Halteres', carga: 'Halteres leves (8 a 10 kg cada)', tip: 'Carga leve, amplitude confortável. Prepara joelho e quadril pro pesado.', video: V.agachHalteres },
-      { name: 'Supino Reto com Halteres', muscle: 'Peitoral', duration: '1x12 leve', equipment: 'Halteres + banco', carga: 'Halteres leves (8 a 10 kg cada)', tip: 'Leve e controlado, só pra aquecer peito e ombro.', video: V.supinoRetoHalter },
-      { name: 'Remada Unilateral Halteres - Pegada Neutra (Serrote)', muscle: 'Costas', duration: '1x10 leve cada lado', equipment: 'Halter + banco', carga: 'Halter leve (10 kg)', tip: 'Leve, só pra acordar as costas.', video: V.serrote },
+      { name: 'Supino Reto com Barra Reta', muscle: 'Peitoral', duration: '1x12 leve', equipment: 'Barra + suporte de supino', carga: 'Só a barra', tip: 'Só a barra, movimento controlado, pra aquecer peito e ombro.', video: V.supinoRetoBarra },
+      { name: 'Crossover Polia Alta', muscle: 'Peitoral', duration: '1x15 leve', equipment: 'Elástico', carga: 'Elástico leve', tip: 'Faça com o elástico preso alto, atrás de você. Leve, só pra aquecer.', video: V.crossover },
     ]
   },
   {
     type: 'warmup', label: 'Mobilidade',
-    title: 'Posterior + Peitoral', duration: '~1 min',
-    meta: 'Rápida, prepara o agachamento e o supino. Sem forçar.',
+    title: 'Ombros + Peitoral', duration: '~1,5 min',
+    meta: 'Rápida, prepara o ombro pro supino. Sem forçar.',
     exercises: [
-      { name: 'Hand to Toes', muscle: 'Posterior de coxa / Coluna', duration: '10 reps', equipment: 'Nenhum', tip: '10 repetições descendo as mãos em direção aos pés, sem forçar.', video: V.handToToes },
+      { name: 'Mobilidade de Ombros', muscle: 'Ombros', duration: '1x10', equipment: 'Nenhum', tip: 'Movimento amplo e lento, sem dor.', video: V.mobOmbros },
       { name: 'Alongamento de Peitoral', muscle: 'Peitoral / Ombro', duration: '15s/lado', equipment: 'Nenhum', tip: 'Braço apoiado num batente ou parede, gira o tronco pro lado oposto.', video: V.alongPeitoral },
     ]
   },
   {
-    type: 'lift', label: 'Solo + Mobilidade',
-    title: 'Agachamento com Halteres ↔ Alongamento de Peitoral', duration: '4x8-10 · descanso ativo 90s',
-    meta: 'Perna pesada SOLO: o básico do dia. No descanso, alonga o peitoral (segmento oposto), sem cansar.',
+    type: 'lift', label: 'Bi-Set 1',
+    title: 'Crossover Polia Alta ↔ Supino Reto com Barra Reta', duration: '4x12 / 4x6 · descanso 90s',
+    meta: 'Prescrição do Luisão: o crossover com elástico ao lado do banco, e já deita pro supino.',
     exercises: [
-      { name: 'Agachamento com Halteres', muscle: 'Quadríceps / Glúteos', duration: '4x8-10', equipment: 'Halteres', carga: 'Os mais pesados que tiver: 20 a 28 kg cada', tip: 'Halteres ao lado do corpo, pés na largura do ombro. Desce em 3 segundos até a coxa passar da linha do joelho, peito aberto, calcanhar no chão. Sobe firme empurrando o chão.', video: V.agachHalteres },
-      { name: 'Alongamento de Peitoral', muscle: 'Peitoral', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: 15s cada lado no batente. Terminou, volta pra série.', video: V.alongPeitoral },
+      { name: 'Crossover Polia Alta', muscle: 'Peitoral', duration: '4x12', equipment: 'Elástico', carga: 'Elástico médio', tip: 'Faça com o elástico preso alto, atrás de você (você já sabe adaptar). Braços levemente dobrados, fecha na frente do peito, segura 1s e volta devagar.', video: V.crossover },
+      { name: 'Supino Reto com Barra Reta', muscle: 'Peitoral', duration: '4x6', equipment: 'Barra + suporte de supino', carga: '50 kg contando a barra (pode aumentar se achar necessário)', tip: 'Pés firmes no chão, escápulas encaixadas. Desce a barra controlando até a linha do peito e empurra. Sozinho: sempre com as travas na barra e sem ir até a falha.', video: V.supinoRetoBarra },
     ]
   },
   {
-    type: 'lift', label: 'Bi-Set 1',
-    title: 'Supino Reto com Halteres ↔ Remada Unilateral Halteres - Pegada Neutra (Serrote)', duration: '3x10-12 / 3x10-12 cada lado · descanso 60s',
-    meta: 'Peito ↔ costas (antagonistas), os dois no MESMO banco com os halteres, sem sair do lugar.',
+    type: 'lift', label: 'Solo + Mobilidade',
+    title: 'Supino Inclinado com Halteres ↔ Agachamento Cossaco (Cossack Squat)', duration: '4x10 · descanso ativo 90s',
+    meta: 'Supino inclinado SOZINHO. No descanso, a mobilidade de quadril do Cossack Squat (perna, segmento oposto), sem cansar.',
     exercises: [
-      { name: 'Supino Reto com Halteres', muscle: 'Peitoral', duration: '3x10-12', equipment: 'Halteres + banco', carga: '18 a 24 kg cada', tip: 'Deitado no banco, pés firmes no chão, escápulas encaixadas. Desce em 3 segundos até a linha do peito e empurra sem bater os halteres em cima.', video: V.supinoRetoHalter },
-      { name: 'Remada Unilateral Halteres - Pegada Neutra (Serrote)', muscle: 'Costas', duration: '3x10-12 cada lado', equipment: 'Halter + banco', carga: '20 a 26 kg', tip: 'Mão e joelho apoiados no banco, coluna reta. Puxa o halter até a cintura levando o cotovelo pra trás, segura 1s e desce esticando o braço.', video: V.serrote },
+      { name: 'Supino Inclinado com Halteres', muscle: 'Peitoral (superior)', duration: '4x10', equipment: 'Halteres + banco inclinado', carga: '16 a 18 kg cada', tip: 'Banco a uns 30°. Desce os halteres controlando até a linha do peito e empurra sem bater um no outro. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.supinoInclHalter },
+      { name: 'Agachamento Cossaco (Cossack Squat)', muscle: 'Mobilidade de quadril / Adutores', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: 5 de cada lado, só o peso do corpo. Pés bem afastados, desce de lado numa perna com a outra esticada e o pé apontando pra cima. Vai só até onde for confortável.', video: V.cossackSquat },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 2',
-    title: 'Ring Dips nas Argolas ↔ Abdominal Remador', duration: '3x8-12 / 3x15 · descanso 45s',
-    meta: 'Peito/tríceps nas argolas (depois do supino) ↔ abdômen no chão ao lado.',
+    title: 'Crucifixo Inclinado com Halteres ↔ Supino Reto com Halteres', duration: '4x12 / 4x10 · descanso 90s',
+    meta: 'Prescrição do Luisão: mesmo banco, troca os halteres do crucifixo pelos de 25 kg e emenda o supino.',
     exercises: [
-      { name: 'Ring Dips nas Argolas', muscle: 'Peitoral / Tríceps', duration: '3x8-12', equipment: 'Argolas', carga: 'Peso do corpo (fechou 12 fácil? anilha de 5 kg presa no cinto ou segura entre os pés)', tip: 'Corpo estável nas argolas. Desce controlando até ~90° no cotovelo, tronco levemente à frente, e empurra até estender os braços. Não chegou em 8? Pés apoiados no banco à frente pra aliviar.', video: V.ringDips },
-      { name: 'Abdominal Remador', muscle: 'Abdômen', duration: '3x15', equipment: 'Colchonete', carga: 'Peso do corpo', tip: 'Sentado, tronco levemente pra trás. Traz os joelhos ao peito e estende, sem encostar os pés no chão.', video: V.abdRemador },
+      { name: 'Crucifixo Inclinado com Halteres', muscle: 'Peitoral', duration: '4x12', equipment: 'Halteres + banco inclinado', carga: '10 kg cada mão', tip: 'Cotovelos levemente dobrados e fixos. Abre os braços até sentir o peito alongar e fecha por cima do peito, devagar.', video: V.crucifixoIncl },
+      { name: 'Supino Reto com Halteres', muscle: 'Peitoral', duration: '4x10', equipment: 'Halteres + banco', carga: '25 kg cada halter', tip: 'Amplitude máxima. 25 kg pra conseguir pegar o halter sozinho do chão. Se achar leve, faça mais lento: desce bem, sobe totalmente, descida lenta. Grande amplitude e velocidade lenta.', video: V.supinoRetoHalter },
+    ]
+  },
+  {
+    type: 'lift', label: 'Finalizador',
+    title: 'Flexão de Braços', duration: '4x12-15 · descanso 60s',
+    meta: 'Fecha o peito com o peso do corpo.',
+    exercises: [
+      { name: 'Flexão de Braços', muscle: 'Peitoral', duration: '4x12-15', equipment: 'Steps', carga: 'Peso do corpo', tip: 'Grande amplitude, com as mãos nos steps: desce o peito entre os steps até onde der. Corpo em linha reta.', video: V.flexao },
     ]
   },
   {
     type: 'cardio', label: 'Cardio Final',
-    title: 'Corrida Estacionária intervalada — 20 min', duration: '20 min',
-    meta: 'Começa LEVE: os 3 primeiros minutos são o aquecimento do cardio. Prefere sair? Troque por 20 min de caminhada rápida ou trote na rua, no mesmo esquema: começa leve e termina soltando.',
+    title: 'MaxCycle #2 · Música 3 · Cryin’ In The Rain', duration: '2 min leve + 6:24',
+    meta: 'O cardio do dia é 1 set da aula MaxCycle #2 do Luisão: música 3, Cryin’ In The Rain (Subida, 6:24).',
     exercises: [
-      { name: 'Corrida Estacionária', muscle: 'Cardiovascular', duration: '20 min', equipment: 'Nenhum', carga: 'Peso do corpo · moderado (fala só frases curtas)', tip: '3 min leve (quase uma marcha) + 7 voltas de (1 min moderado-forte + 1 min leve) + 3 min soltando. Pisa na ponta do pé, joelho macio.', video: V.corridaEstac },
+      { name: 'MaxCycle #2 · Música 3 · Cryin’ In The Rain', muscle: 'Cardiovascular / Pernas', duration: '2 min leve + 6:24', equipment: 'Bike de spinning', carga: 'Moderada. Nos picos, 7 a 8 de 10', tip: 'Bike de spinning. Antes de dar o play, 2 min pedalando leve pra aquecer a perna. Depois siga a música 3 do MaxCycle #2 (subida) do começo ao fim: siga o que aparece na tela. Carga moderada: nos picos, 7 a 8 de 10. Selim na altura do quadril.', video: V.maxcycle3 },
     ]
   },
   {
     type: 'warmup', label: 'Alongamento Final',
-    title: 'Soltura — Quadríceps · Peitoral · Dorsal', duration: '10-15s cada · ~2 min',
-    meta: 'Volta à calma, só a musculatura do dia. Segura 10 a 15 segundos e respira fundo.',
+    title: 'Soltura — Peitoral · Ombros · Quadril', duration: '15s cada · ~2 min',
+    meta: 'Volta à calma, só a musculatura do dia. Segura 15 segundos e respira fundo.',
     exercises: [
-      { name: 'Alongamento de Quadríceps I', muscle: 'Quadríceps', duration: '10-15s/lado', equipment: 'Nenhum', tip: 'Em pé, calcanhar no glúteo, joelhos juntos.', video: V.alongQuadriceps },
-      { name: 'Alongamento de Peitoral', muscle: 'Peitoral', duration: '10-15s/lado', equipment: 'Nenhum', tip: 'Braço no batente, gira o tronco.', video: V.alongPeitoral },
-      { name: 'Alongamento Dorsal II', muscle: 'Dorsais', duration: '10-15s/lado', equipment: 'Nenhum', tip: 'Segura num apoio e leva o quadril pra trás.', video: V.alongDorsal },
+      { name: 'Alongamento de Peitoral', muscle: 'Peitoral', duration: '15s/lado', equipment: 'Nenhum', tip: 'Braço no batente, gira o tronco.', video: V.alongPeitoral },
+      { name: 'Alongamento de Ombros e Tríceps', muscle: 'Ombros / Tríceps', duration: '15s/lado', equipment: 'Nenhum', tip: 'Puxa o cotovelo atrás da cabeça.', video: V.alongOmbroTriceps },
+      { name: 'Alongamento de Quadríceps I', muscle: 'Quadríceps', duration: '15s/lado', equipment: 'Nenhum', tip: 'Em pé, calcanhar no glúteo, joelhos juntos. Solta a perna depois da bike.', video: V.alongQuadriceps },
     ]
   },
 ];
 
-// ═══════════ TREINO B — Barra fixa + Posterior + Ombro ═══════════
+// ═══════════ TER — PERNA + OMBROS ═══════════
 const TREINO_B = [
   {
     type: 'warmup', label: 'Aquecimento Articular',
     title: 'Balanço + Giros', duration: '1x12 cada · ~1,5 min',
-    meta: 'Solta quadril e ombro. Nada de corrida no começo: o aquecimento é com os próprios exercícios do dia.',
+    meta: 'Solta quadril e ombro, as articulações do dia. Nada de bike no começo.',
     exercises: [
       { name: 'Balanço Frontal das Pernas', muscle: 'Quadril / Pernas', duration: '1x12', equipment: 'Nenhum', tip: 'Segure num apoio e balance a perna pra frente e pra trás com controle. 12 cada lado.', video: V.balanco },
       { name: 'Giros dos Braços', muscle: 'Ombros', duration: '1x12', equipment: 'Nenhum', tip: 'Braços estendidos, círculos amplos. 12 pra frente, 12 pra trás.', video: V.giros },
@@ -471,76 +496,167 @@ const TREINO_B = [
   },
   {
     type: 'warmup', label: 'Aquecimento Muscular',
-    title: 'Remada nas argolas + Stiff + Desenvolvimento (leve)', duration: '1x10-12 leve cada · ~3 min',
-    meta: 'Os músculos do dia com carga leve: costas (antes da barra fixa), posterior e ombro.',
+    title: 'Agachamento + Desenvolvimento (leve)', duration: '1 série leve cada · ~3 min',
+    meta: 'Os exercícios do dia com carga leve.',
     exercises: [
-      { name: 'Ring Row nas Argolas', muscle: 'Costas', duration: '1x10 leve', equipment: 'Argolas', carga: 'Peso do corpo, corpo bem em pé (fácil)', tip: 'Corpo quase em pé, puxa o peito até as argolas. Leve, só pra preparar as costas pra barra fixa.', video: V.ringRow },
-      { name: 'Stiff com Halteres', muscle: 'Posterior de coxa / Glúteos', duration: '1x12 leve', equipment: 'Halteres', carga: 'Halteres leves (8 a 10 kg cada)', tip: 'Carga leve, coluna neutra, desce até sentir o posterior.', video: V.stiffHalter },
-      { name: 'Desenvolvimento com Halteres (Pegada Neutra)', muscle: 'Ombros', duration: '1x12 leve', equipment: 'Halteres + banco', carga: 'Halteres leves (6 a 8 kg cada)', tip: 'Leve, só pra aquecer o ombro.', video: V.desenvNeutra },
+      { name: 'Agachamento com Halteres', muscle: 'Quadríceps / Glúteos', duration: '1x12 leve', equipment: 'Halteres', carga: 'Halteres leves (8 kg cada)', tip: 'Leve, amplitude confortável. Prepara joelho e quadril.', video: V.agachHalteres },
+      { name: 'Desenvolvimento com Halteres (Pegada Neutra)', muscle: 'Ombros', duration: '1x12 leve', equipment: 'Halteres + banco', carga: 'Halteres leves (6 kg cada)', tip: 'Leve, só pra aquecer o ombro.', video: V.desenvNeutra },
+    ]
+  },
+  {
+    type: 'warmup', label: 'Mobilidade',
+    title: 'Quadril + Posterior', duration: '~1,5 min',
+    meta: 'Rápida, prepara agachamento, búlgaro e stiff.',
+    exercises: [
+      { name: 'Mobilidade de Quadril Dinâmico', muscle: 'Quadril', duration: '1x8 cada lado', equipment: 'Nenhum', tip: 'Movimento amplo e controlado, sem forçar.', video: V.mobQuadril },
+      { name: 'Hand to Toes', muscle: 'Posterior de coxa / Coluna', duration: '10 reps', equipment: 'Nenhum', tip: '10 repetições descendo as mãos em direção aos pés, sem forçar.', video: V.handToToes },
+    ]
+  },
+  {
+    type: 'lift', label: 'Bi-Set 1',
+    title: 'Agachamento com Halteres ↔ Desenvolvimento com Halteres (Pegada Neutra)', duration: '4x12 / 4x12 · descanso 90s',
+    meta: 'Perna ↔ ombro (MMII ↔ MMSS). Agacha, senta no banco ao lado e faz o desenvolvimento.',
+    exercises: [
+      { name: 'Agachamento com Halteres', muscle: 'Quadríceps / Glúteos', duration: '4x12', equipment: 'Halteres', carga: '14 a 16 kg cada', tip: 'Halteres ao lado do corpo, pés na largura do ombro. Desce em 3 segundos até a coxa passar da linha do joelho e sobe firme. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.agachHalteres },
+      { name: 'Desenvolvimento com Halteres (Pegada Neutra)', muscle: 'Ombros', duration: '4x12', equipment: 'Halteres + banco', carga: '10 a 12 kg cada', tip: 'Sentado, palmas viradas uma pra outra. Empurra pra cima sem travar o cotovelo e desce até a linha da orelha, sem arquear as costas.', video: V.desenvNeutra },
+    ]
+  },
+  {
+    type: 'lift', label: 'Solo + Mobilidade',
+    title: 'Búlgaro com Halteres ↔ Mobilidade de Ombros', duration: '4x10 cada perna · descanso ativo 90s',
+    meta: 'Búlgaro SOZINHO. No descanso, mobilidade de ombro (segmento oposto), sem cansar.',
+    exercises: [
+      { name: 'Búlgaro com Halteres', muscle: 'Quadríceps / Glúteos', duration: '4x10 cada perna', equipment: 'Halteres + banco', carga: '8 a 10 kg cada', tip: 'Pé de trás no banco, passo longo. Desce o joelho de trás em direção ao chão com o tronco firme e sobe pelo calcanhar da frente. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.bulgaroHalteres },
+      { name: 'Mobilidade de Ombros', muscle: 'Ombros', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: movimento amplo e lento, 8 a 10 repetições.', video: V.mobOmbros },
+    ]
+  },
+  {
+    type: 'lift', label: 'Bi-Set 2',
+    title: 'Stiff com Halteres ↔ Elevação Lateral com Halteres', duration: '4x12 / 4x15 · descanso 60s',
+    meta: 'Posterior de coxa ↔ ombro, com os halteres no mesmo lugar.',
+    exercises: [
+      { name: 'Stiff com Halteres', muscle: 'Posterior de coxa / Glúteos', duration: '4x12', equipment: 'Halteres', carga: '16 a 20 kg cada', tip: 'Joelhos levemente dobrados e parados. Leva o quadril pra trás com a coluna reta, halteres rente às coxas, até esticar atrás da coxa. Sobe apertando o glúteo.', video: V.stiffHalter },
+      { name: 'Elevação Lateral com Halteres', muscle: 'Ombros (deltoide lateral)', duration: '4x15', equipment: 'Halteres', carga: '6 a 8 kg cada', tip: 'Cotovelos levemente dobrados. Sobe pela lateral até a linha do ombro e desce devagar, sem balançar. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.elevLateral },
+    ]
+  },
+  {
+    type: 'lift', label: 'Finalizador',
+    title: 'Panturrilha Unilateral no Step', duration: '4x15-20 cada perna · descanso 45s',
+    meta: 'Fecha a perna com a panturrilha, uma de cada vez.',
+    exercises: [
+      { name: 'Panturrilha Unilateral no Step', muscle: 'Panturrilha', duration: '4x15-20 cada perna', equipment: 'Step + halter', carga: '1 halter de 10 kg na mão do mesmo lado', tip: 'Ponta do pé no step, calcanhar pra fora. Desce alongando bem e sobe o máximo, segura 1s em cima. Mão livre num apoio.', video: V.pantStepUni },
+    ]
+  },
+  {
+    type: 'cardio', label: 'Cardio Final',
+    title: 'MaxCycle #2 · Música 4 · Viva La Vida', duration: '2 min leve + 5:20',
+    meta: 'O cardio do dia é 1 set da aula MaxCycle #2 do Luisão: música 4, Viva La Vida (Terreno misto, 5:20).',
+    exercises: [
+      { name: 'MaxCycle #2 · Música 4 · Viva La Vida', muscle: 'Cardiovascular / Pernas', duration: '2 min leve + 5:20', equipment: 'Bike de spinning', carga: 'Moderada. Nos picos, 7 a 8 de 10', tip: 'Bike de spinning. Antes de dar o play, 2 min pedalando leve pra aquecer a perna. Depois siga a música 4 do MaxCycle #2 (terreno misto) do começo ao fim: siga o que aparece na tela. Carga moderada: nos picos, 7 a 8 de 10. Selim na altura do quadril.', video: V.maxcycle4 },
+    ]
+  },
+  {
+    type: 'warmup', label: 'Alongamento Final',
+    title: 'Soltura — Quadríceps · Posterior · Panturrilha', duration: '15s cada · ~2 min',
+    meta: 'Volta à calma, só a musculatura do dia. Segura 15 segundos e respira fundo.',
+    exercises: [
+      { name: 'Alongamento de Quadríceps I', muscle: 'Quadríceps', duration: '15s/lado', equipment: 'Nenhum', tip: 'Calcanhar no glúteo, joelhos juntos.', video: V.alongQuadriceps },
+      { name: 'Alongamento de Posterior I', muscle: 'Posterior de coxa', duration: '15s/lado', equipment: 'Nenhum', tip: 'Dobra pelo quadril, sem forçar.', video: V.alongPosterior },
+      { name: 'Alongamento de Panturrilha', muscle: 'Panturrilha', duration: '15s/lado', equipment: 'Nenhum', tip: 'Calcanhar no chão, joelho de trás estendido.', video: V.alongPanturrilha },
+    ]
+  },
+];
+
+// ═══════════ QUI — COSTAS + ABDÔMEN ═══════════
+const TREINO_C = [
+  {
+    type: 'warmup', label: 'Aquecimento Articular',
+    title: 'Balanço + Giros', duration: '1x12 cada · ~1,5 min',
+    meta: 'Solta ombro e quadril. Nada de bike no começo.',
+    exercises: [
+      { name: 'Balanço Frontal das Pernas', muscle: 'Quadril / Pernas', duration: '1x12', equipment: 'Nenhum', tip: 'Segure num apoio e balance a perna pra frente e pra trás com controle. 12 cada lado.', video: V.balanco },
+      { name: 'Giros dos Braços', muscle: 'Ombros', duration: '1x12', equipment: 'Nenhum', tip: 'Braços estendidos, círculos amplos. 12 pra frente, 12 pra trás.', video: V.giros },
+    ]
+  },
+  {
+    type: 'warmup', label: 'Aquecimento Muscular',
+    title: 'Remada nas argolas + Remada curvada (leve)', duration: '1 série leve cada · ~3 min',
+    meta: 'As costas aquecem com os próprios exercícios do dia, leves.',
+    exercises: [
+      { name: 'Ring Row nas Argolas', muscle: 'Costas', duration: '1x10 leve', equipment: 'Argolas', carga: 'Peso do corpo, corpo bem em pé (fácil)', tip: 'Corpo quase em pé, puxa o peito até as argolas. Leve, prepara pra barra fixa.', video: V.ringRow },
+      { name: 'Remada Curvada com Barra Reta (Pegada Pronada)', muscle: 'Costas', duration: '1x12 leve', equipment: 'Barra', carga: 'Só a barra', tip: 'Só a barra, coluna neutra.', video: V.remadaCurvadaBarra },
     ]
   },
   {
     type: 'warmup', label: 'Mobilidade',
     title: 'Dorsal + Posterior', duration: '~1 min',
-    meta: 'Rápida, solta as costas e o posterior antes da barra fixa e do stiff.',
+    meta: 'Rápida, solta as costas e o posterior antes da remada curvada.',
     exercises: [
       { name: 'Alongamento Dorsal II', muscle: 'Dorsais', duration: '15s/lado', equipment: 'Nenhum', tip: 'Segura num apoio e leva o quadril pra trás, alongando a lateral das costas.', video: V.alongDorsal },
       { name: 'Hand to Toes', muscle: 'Posterior de coxa / Coluna', duration: '10 reps', equipment: 'Nenhum', tip: '10 repetições descendo as mãos em direção aos pés, sem forçar.', video: V.handToToes },
     ]
   },
   {
-    type: 'lift', label: 'Solo + Mobilidade',
-    title: 'Barra Fixa (Pegada Aberta) ↔ Alongamento de Quadríceps', duration: '4x6-10 · descanso ativo 90s',
-    meta: 'Costas pesado SOLO: o básico do dia. No descanso, alonga o quadríceps (segmento oposto).',
+    type: 'lift', label: 'Bi-Set 1',
+    title: 'Barra Fixa (Pegada Aberta) ↔ Abdominal Infra com as Pernas Flexionadas', duration: '4x6-8 / 4x15 · descanso 90s',
+    meta: 'Costas ↔ abdômen. Desce da barra e deita no colchonete ao lado.',
     exercises: [
-      { name: 'Barra Fixa (Pegada Aberta)', muscle: 'Costas', duration: '4x6-10', equipment: 'Barra fixa', carga: 'Peso do corpo (fechou 10 nas 4 séries? anilha de 5 kg no cinto/entre os pés)', tip: 'Pegada um pouco mais aberta que os ombros. Sobe levando o peito em direção à barra, cotovelos pra baixo, sem balançar. Desce até esticar os braços, controlando.', video: V.barraFixa },
-      { name: 'Alongamento de Quadríceps I', muscle: 'Quadríceps', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: em pé, calcanhar no glúteo, joelhos juntos. 15s cada lado.', video: V.alongQuadriceps },
+      { name: 'Barra Fixa (Pegada Aberta)', muscle: 'Costas', duration: '4x6-8', equipment: 'Barra fixa', carga: 'Peso do corpo, sem anilha', tip: 'Sobe levando o peito em direção à barra, cotovelos pra baixo, sem balançar. Desce até esticar os braços, bem devagar. Achou leve? Desce em 4 segundos.', video: V.barraFixa },
+      { name: 'Abdominal Infra com as Pernas Flexionadas', muscle: 'Abdômen (infra)', duration: '4x15', equipment: 'Colchonete', carga: 'Peso do corpo', tip: 'Leva os joelhos em direção ao peito tirando o quadril do chão e desce devagar, sem a lombar descolar.', video: V.abdInfra },
     ]
   },
   {
-    type: 'lift', label: 'Bi-Set 1',
-    title: 'Stiff com Halteres ↔ Desenvolvimento com Halteres (Pegada Neutra)', duration: '3x10-12 / 3x10-12 · descanso 60s',
-    meta: 'Posterior de coxa ↔ ombro (MMII ↔ MMSS). Mesmos halteres e o banco ao lado.',
+    type: 'lift', label: 'Solo + Mobilidade',
+    title: 'Remada Curvada com Barra Reta (Pegada Pronada) ↔ Mobilidade de Quadril Dinâmico', duration: '4x10 · descanso ativo 90s',
+    meta: 'Remada SOZINHA. No descanso, mobilidade de quadril (segmento oposto), sem cansar.',
     exercises: [
-      { name: 'Stiff com Halteres', muscle: 'Posterior de coxa / Glúteos', duration: '3x10-12', equipment: 'Halteres', carga: '20 a 26 kg cada', tip: 'Joelhos levemente dobrados e parados. Leva o quadril pra trás com a coluna reta, halteres rente às coxas, até sentir esticar atrás da coxa. Sobe apertando o glúteo.', video: V.stiffHalter },
-      { name: 'Desenvolvimento com Halteres (Pegada Neutra)', muscle: 'Ombros', duration: '3x10-12', equipment: 'Halteres + banco', carga: '14 a 18 kg cada', tip: 'Sentado, palmas viradas uma pra outra. Empurra pra cima sem travar o cotovelo e desce até a linha da orelha. Abdômen firme, sem arquear as costas.', video: V.desenvNeutra },
+      { name: 'Remada Curvada com Barra Reta (Pegada Pronada)', muscle: 'Costas', duration: '4x10', equipment: 'Barra + anilhas', carga: '30 a 35 kg (barra + anilhas)', tip: 'Tronco inclinado à frente, coluna neutra, joelhos levemente dobrados. Puxa a barra até o umbigo levando os cotovelos pra trás, segura 1s e desce controlando. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.remadaCurvadaBarra },
+      { name: 'Mobilidade de Quadril Dinâmico', muscle: 'Quadril', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: 6 de cada lado, amplo e lento.', video: V.mobQuadril },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 2',
-    title: 'Rosca Direta Barra Reta ↔ Prancha Isométrica', duration: '3x10-12 / 3x 30-45s · descanso 45s',
-    meta: 'Bíceps depois das costas do dia ↔ core no colchonete ao lado.',
+    title: 'Remada Unilateral Halteres - Pegada Neutra (Serrote) ↔ Prancha Isométrica', duration: '4x12 cada lado / 4x 30-40s · descanso 60s',
+    meta: 'Costas ↔ core, no banco e no chão ao lado.',
     exercises: [
-      { name: 'Rosca Direta Barra Reta', muscle: 'Bíceps', duration: '3x10-12', equipment: 'Barra + anilhas', carga: '25 a 35 kg (barra + anilhas)', tip: 'Em pé, cotovelos colados no corpo. Sobe a barra sem balançar o tronco e desce em 3 segundos até esticar.', video: V.roscaBarraReta },
-      { name: 'Prancha Isométrica', muscle: 'Core', duration: '3x 30-45s', equipment: 'Colchonete', carga: 'Peso do corpo', tip: 'Antebraços no chão, corpo em linha reta da cabeça ao calcanhar. Aperta glúteo e abdômen, não deixa o quadril cair.', video: V.prancha },
+      { name: 'Remada Unilateral Halteres - Pegada Neutra (Serrote)', muscle: 'Costas', duration: '4x12 cada lado', equipment: 'Halter + banco', carga: '18 a 20 kg', tip: 'Mão e joelho no banco, coluna reta. Puxa o halter até a cintura, segura 1s e desce esticando bem o braço. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.serrote },
+      { name: 'Prancha Isométrica', muscle: 'Core', duration: '4x 30-40s', equipment: 'Colchonete', carga: 'Peso do corpo', tip: 'Antebraços no chão, corpo em linha reta. Aperta glúteo e abdômen, sem deixar o quadril cair.', video: V.prancha },
+    ]
+  },
+  {
+    type: 'lift', label: 'Finalizador',
+    title: 'Abdominal Remador', duration: '4x15 · descanso 30s',
+    meta: 'Fecha o abdômen.',
+    exercises: [
+      { name: 'Abdominal Remador', muscle: 'Abdômen', duration: '4x15', equipment: 'Colchonete', carga: 'Peso do corpo', tip: 'Sentado, tronco levemente pra trás. Traz os joelhos ao peito e estende, sem encostar os pés no chão.', video: V.abdRemador },
     ]
   },
   {
     type: 'cardio', label: 'Cardio Final',
-    title: 'Polichinelo + Corrida Estacionária — 20 min', duration: '20 min',
-    meta: 'Começa LEVE: os 3 primeiros minutos são o aquecimento do cardio. Prefere sair? Troque por 20 min de caminhada rápida ou trote na rua, no mesmo esquema: começa leve e termina soltando.',
+    title: 'MaxCycle #2 · Música 6 · Silence', duration: '2 min leve + 6:24',
+    meta: 'Eu ia colocar a música 5, mas como eu sei que você não vai conseguir fazer, é melhor colocar uma mais fácil 😏 O cardio do dia é 1 set da aula MaxCycle #2 do Luisão: música 6, Silence (Velocidade, 6:24).',
     exercises: [
-      { name: 'Polichinelo', muscle: 'Cardiovascular', duration: '20 min', equipment: 'Nenhum', carga: 'Peso do corpo · moderado (fala só frases curtas)', tip: '3 min de corrida estacionária leve + 7 voltas de (1 min de polichinelo + 1 min de corrida estacionária leve) + 3 min soltando. Aterrissa macio, na ponta do pé.', video: V.polichinelo },
+      { name: 'MaxCycle #2 · Música 6 · Silence', muscle: 'Cardiovascular / Pernas', duration: '2 min leve + 6:24', equipment: 'Bike de spinning', carga: 'Moderada. Nos picos, 7 a 8 de 10', tip: 'Bike de spinning. Antes de dar o play, 2 min pedalando leve pra aquecer a perna. Depois siga a música 6 do MaxCycle #2 (velocidade) do começo ao fim: siga o que aparece na tela. Carga moderada: nos picos, 7 a 8 de 10. Selim na altura do quadril.', video: V.maxcycle6 },
     ]
   },
   {
     type: 'warmup', label: 'Alongamento Final',
-    title: 'Soltura — Dorsal · Posterior · Ombro', duration: '10-15s cada · ~2 min',
-    meta: 'Volta à calma, só a musculatura do dia. Segura 10 a 15 segundos e respira fundo.',
+    title: 'Soltura — Dorsal · Posterior · Glúteo', duration: '15s cada · ~2 min',
+    meta: 'Volta à calma, só a musculatura do dia. Segura 15 segundos e respira fundo.',
     exercises: [
-      { name: 'Alongamento Dorsal II', muscle: 'Dorsais', duration: '10-15s/lado', equipment: 'Nenhum', tip: 'Segura num apoio e leva o quadril pra trás.', video: V.alongDorsal },
-      { name: 'Alongamento de Posterior I', muscle: 'Posterior de coxa', duration: '10-15s/lado', equipment: 'Nenhum', tip: 'Dobra pelo quadril, sem forçar.', video: V.alongPosterior },
-      { name: 'Alongamento de Ombros e Tríceps', muscle: 'Ombros / Tríceps', duration: '10-15s/lado', equipment: 'Nenhum', tip: 'Puxa o cotovelo atrás da cabeça.', video: V.alongOmbroTriceps },
+      { name: 'Alongamento Dorsal II', muscle: 'Dorsais', duration: '15s/lado', equipment: 'Nenhum', tip: 'Segura num apoio e leva o quadril pra trás.', video: V.alongDorsal },
+      { name: 'Alongamento de Posterior I', muscle: 'Posterior de coxa', duration: '15s/lado', equipment: 'Nenhum', tip: 'Dobra pelo quadril, sem forçar.', video: V.alongPosterior },
+      { name: 'Alongamento de Glúteos II', muscle: 'Glúteos', duration: '15s/lado', equipment: 'Colchonete', tip: 'Deitado, cruza o tornozelo sobre o joelho oposto e puxa a coxa.', video: V.alongGluteos },
     ]
   },
 ];
 
-// ═══════════ TREINO C — Stiff com barra + Argolas + Búlgaro ═══════════
-const TREINO_C = [
+// ═══════════ SEX — BÍCEPS + TRÍCEPS ═══════════
+const TREINO_D = [
   {
     type: 'warmup', label: 'Aquecimento Articular',
     title: 'Balanço + Giros', duration: '1x12 cada · ~1,5 min',
-    meta: 'Solta quadril e ombro. Nada de corrida no começo: o aquecimento é com os próprios exercícios do dia.',
+    meta: 'Solta ombro e cotovelo. Nada de bike no começo.',
     exercises: [
       { name: 'Balanço Frontal das Pernas', muscle: 'Quadril / Pernas', duration: '1x12', equipment: 'Nenhum', tip: 'Segure num apoio e balance a perna pra frente e pra trás com controle. 12 cada lado.', video: V.balanco },
       { name: 'Giros dos Braços', muscle: 'Ombros', duration: '1x12', equipment: 'Nenhum', tip: 'Braços estendidos, círculos amplos. 12 pra frente, 12 pra trás.', video: V.giros },
@@ -548,67 +664,73 @@ const TREINO_C = [
   },
   {
     type: 'warmup', label: 'Aquecimento Muscular',
-    title: 'Stiff + Remada nas argolas + Flexão + Búlgaro (leve)', duration: '1x8-10 leve cada · ~4 min',
-    meta: 'Os exercícios do dia com carga leve. É aqui que o corpo aquece.',
+    title: 'Rosca + Tríceps Testa (leve)', duration: '1 série leve cada · ~2 min',
+    meta: 'Os exercícios do dia com carga leve.',
     exercises: [
-      { name: 'Stiff pés próximo com Barra Livre', muscle: 'Posterior de coxa / Glúteos', duration: '1x10 leve', equipment: 'Barra', carga: 'Só a barra', tip: 'Só a barra, coluna neutra. Prepara o padrão do stiff pesado.', video: V.stiffBarra },
-      { name: 'Ring Row nas Argolas', muscle: 'Costas', duration: '1x10 leve', equipment: 'Argolas', carga: 'Peso do corpo, corpo bem em pé (fácil)', tip: 'Corpo quase em pé, puxa o peito até as argolas. Leve.', video: V.ringRow },
-      { name: 'Flexão de Braços', muscle: 'Peitoral', duration: '1x10 leve', equipment: 'Nenhum', carga: 'Peso do corpo, sem chegar perto da falha', tip: '10 repetições tranquilas, só pra aquecer peito e ombro.', video: V.flexao },
-      { name: 'Búlgaro com Halteres', muscle: 'Quadríceps / Glúteos', duration: '1x8 leve cada perna', equipment: 'Banco', carga: 'Só o peso do corpo', tip: 'Sem halteres: pé de trás no banco, desce devagar em amplitude confortável. Prepara o quadríceps pro búlgaro com carga.', video: V.bulgaroHalteres },
+      { name: 'Rosca Direta Barra Reta', muscle: 'Bíceps', duration: '1x15 leve', equipment: 'Barra', carga: 'Só a barra', tip: 'Leve, movimento completo, aquece o cotovelo.', video: V.roscaBarraReta },
+      { name: 'Tríceps Testa com Halteres', muscle: 'Tríceps', duration: '1x15 leve', equipment: 'Halteres + banco', carga: 'Halteres leves (4 a 6 kg cada)', tip: 'Leve, só pra aquecer o cotovelo.', video: V.tricepsTestaHalter },
     ]
   },
   {
     type: 'warmup', label: 'Mobilidade',
-    title: 'Posterior + Glúteo', duration: '~1 min',
-    meta: 'Rápida, solta posterior e quadril antes do stiff e do búlgaro.',
+    title: 'Ombros e Tríceps + Bíceps', duration: '~1,5 min',
+    meta: 'Rápida, solta ombro e cotovelo.',
     exercises: [
-      { name: 'Hand to Toes', muscle: 'Posterior de coxa / Coluna', duration: '10 reps', equipment: 'Nenhum', tip: '10 repetições descendo as mãos em direção aos pés, sem forçar.', video: V.handToToes },
-      { name: 'Alongamento de Glúteos II', muscle: 'Glúteos', duration: '15s/lado', equipment: 'Colchonete', tip: 'Deitado, cruza o tornozelo sobre o joelho oposto e puxa a coxa de baixo em direção ao peito.', video: V.alongGluteos },
-    ]
-  },
-  {
-    type: 'lift', label: 'Solo + Mobilidade',
-    title: 'Stiff pés próximo com Barra Livre ↔ Alongamento de Peitoral', duration: '4x8-10 · descanso ativo 90s',
-    meta: 'Posterior de coxa e glúteo pesado SOLO, com a barra saindo do chão (não precisa de suporte). No descanso, alonga o peitoral.',
-    exercises: [
-      { name: 'Stiff pés próximo com Barra Livre', muscle: 'Posterior de coxa / Glúteos', duration: '4x8-10', equipment: 'Barra + anilhas', carga: '40 a 60 kg (barra + anilhas)', tip: 'Pés na largura do quadril, joelhos levemente dobrados e fixos. Desce a barra rente às pernas levando o quadril pra trás, coluna neutra, e sobe apertando o glúteo. Sentiu a lombar e não o posterior? Tira peso.', video: V.stiffBarra },
-      { name: 'Alongamento de Peitoral', muscle: 'Peitoral', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: 15s cada lado no batente, sem cansar.', video: V.alongPeitoral },
+      { name: 'Mobilidade de Ombros e Tríceps', muscle: 'Ombros / Tríceps', duration: '1x10', equipment: 'Nenhum', tip: 'Amplo e lento, sem dor.', video: V.mobOmbroTriceps },
+      { name: 'Mobilidade de Bíceps', muscle: 'Bíceps / Ombro', duration: '1x10', equipment: 'Nenhum', tip: 'Amplo e lento, sem dor.', video: V.mobBiceps },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 1',
-    title: 'Ring Row nas Argolas ↔ Flexão de Braços', duration: '3x10-12 / 3x12-20 · descanso 60s',
-    meta: 'Costas ↔ peito (antagonistas) com o peso do corpo, um do lado do outro. Pra ficar mais difícil: na remada, pés mais à frente; na flexão, pés no banco.',
+    title: 'Rosca Direta Barra Reta ↔ Tríceps Testa com Halteres', duration: '4x12 / 4x12 · descanso 60s',
+    meta: 'Bíceps ↔ tríceps (antagonistas). Faz a rosca em pé e deita no banco pro tríceps.',
     exercises: [
-      { name: 'Ring Row nas Argolas', muscle: 'Costas', duration: '3x10-12', equipment: 'Argolas', carga: 'Peso do corpo: corpo bem inclinado (pés à frente). Fácil? Pés no banco', tip: 'Corpo em linha reta, pendurado nas argolas. Puxa o peito até as argolas levando os cotovelos pra trás, segura 1s e desce controlando.', video: V.ringRow },
-      { name: 'Flexão de Braços', muscle: 'Peitoral', duration: '3x12-20', equipment: 'Nenhum', carga: 'Peso do corpo (passou de 20? pés no banco)', tip: 'Mãos um pouco mais abertas que os ombros, corpo em linha reta. Desce em 3 segundos até o peito quase tocar o chão e empurra.', video: V.flexao },
+      { name: 'Rosca Direta Barra Reta', muscle: 'Bíceps', duration: '4x12', equipment: 'Barra + anilhas', carga: '20 kg (barra + anilhas)', tip: 'Em pé, cotovelos colados no corpo. Sobe sem balançar o tronco e desce em 3 segundos até esticar. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.roscaBarraReta },
+      { name: 'Tríceps Testa com Halteres', muscle: 'Tríceps', duration: '4x12', equipment: 'Halteres + banco', carga: '8 a 10 kg cada', tip: 'Deitado, halteres acima do peito. Dobra só o cotovelo levando os halteres ao lado da cabeça e estende. Cotovelos apontando pro teto.', video: V.tricepsTestaHalter },
+    ]
+  },
+  {
+    type: 'lift', label: 'Solo + Mobilidade',
+    title: 'Ring Dips nas Argolas ↔ Mobilidade de Quadril Dinâmico', duration: '4x8-10 · descanso ativo 90s',
+    meta: 'Mergulho nas argolas SOZINHO. No descanso, mobilidade de quadril (segmento oposto).',
+    exercises: [
+      { name: 'Ring Dips nas Argolas', muscle: 'Tríceps / Peitoral', duration: '4x8-10', equipment: 'Argolas', carga: 'Peso do corpo, sem anilha', tip: 'Corpo estável nas argolas. Desce controlando até ~90° no cotovelo e empurra até estender. Não chegou em 8? Pés no banco à frente pra aliviar. Achou leve? Desce em 3 segundos.', video: V.ringDips },
+      { name: 'Mobilidade de Quadril Dinâmico', muscle: 'Quadril', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: 6 de cada lado, amplo e lento.', video: V.mobQuadril },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 2',
-    title: 'Búlgaro com Halteres ↔ Elevação Lateral com Halteres', duration: '3x8-10 cada perna / 3x12-15 · descanso 60s',
-    meta: 'Perna ↔ ombro (MMII ↔ MMSS), depois do peito do dia. Banco do búlgaro com os halteres ao lado.',
+    title: 'Rosca Martelo com Halteres ↔ Tríceps Francês com Halteres', duration: '4x12 / 4x12 · descanso 60s',
+    meta: 'Bíceps ↔ tríceps de novo, com halteres, sem sair do lugar.',
     exercises: [
-      { name: 'Búlgaro com Halteres', muscle: 'Quadríceps / Glúteos', duration: '3x8-10 cada perna', equipment: 'Halteres + banco', carga: '12 a 16 kg cada', tip: 'Pé de trás apoiado no banco, passo longo. Desce o joelho de trás em direção ao chão com o tronco firme e sobe empurrando pelo calcanhar da frente.', video: V.bulgaroHalteres },
-      { name: 'Elevação Lateral com Halteres', muscle: 'Ombros (deltoide lateral)', duration: '3x12-15', equipment: 'Halteres', carga: '8 a 12 kg cada', tip: 'Em pé, cotovelos levemente dobrados. Sobe os braços pela lateral até a linha do ombro e desce devagar, sem balançar o tronco.', video: V.elevLateral },
+      { name: 'Rosca Martelo com Halteres', muscle: 'Bíceps / Antebraço', duration: '4x12', equipment: 'Halteres', carga: '10 a 12 kg cada', tip: 'Palmas viradas pro corpo, cotovelos colados. Sobe sem balançar e desce devagar. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.roscaMartelo },
+      { name: 'Tríceps Francês com Halteres', muscle: 'Tríceps', duration: '4x12', equipment: 'Halter + banco', carga: '1 halter de 12 a 14 kg', tip: 'Sentado com o encosto reto, halter seguro com as duas mãos atrás da cabeça. Estende os braços pra cima e desce devagar, cotovelos apontando pra frente.', video: V.tricepsFrances },
+    ]
+  },
+  {
+    type: 'lift', label: 'Finalizador',
+    title: 'Bíceps em Pé - Elástico', duration: '4x15 · descanso 30s',
+    meta: 'Fecha o braço com o elástico, bem controlado.',
+    exercises: [
+      { name: 'Bíceps em Pé - Elástico', muscle: 'Bíceps', duration: '4x15', equipment: 'Elástico', carga: 'Elástico médio', tip: 'Pisa no elástico, cotovelos colados. Sobe e segura 1s em cima, desce devagar sem deixar o elástico afrouxar.', video: V.bicepsElastico },
     ]
   },
   {
     type: 'cardio', label: 'Cardio Final',
-    title: 'Corrida Estacionária intervalada — 20 min', duration: '20 min',
-    meta: 'Começa LEVE: os 3 primeiros minutos são o aquecimento do cardio. Prefere sair? Troque por 20 min de caminhada rápida ou trote na rua, no mesmo esquema: começa leve e termina soltando.',
+    title: 'MaxCycle #2 · Música 7 · The Final Countdown', duration: '2 min leve + 7:29',
+    meta: 'O cardio do dia é 1 set da aula MaxCycle #2 do Luisão: música 7, The Final Countdown (Montanha especial, 7:29).',
     exercises: [
-      { name: 'Corrida Estacionária', muscle: 'Cardiovascular', duration: '20 min', equipment: 'Nenhum', carga: 'Peso do corpo · moderado (fala só frases curtas)', tip: '3 min leve + 7 voltas de (1 min moderado-forte + 1 min leve) + 3 min soltando. Pisa na ponta do pé, joelho macio.', video: V.corridaEstac },
+      { name: 'MaxCycle #2 · Música 7 · The Final Countdown', muscle: 'Cardiovascular / Pernas', duration: '2 min leve + 7:29', equipment: 'Bike de spinning', carga: 'Moderada. Nos picos, 7 a 8 de 10', tip: 'Bike de spinning. Antes de dar o play, 2 min pedalando leve pra aquecer a perna. Depois siga a música 7 do MaxCycle #2 (montanha especial) do começo ao fim: siga o que aparece na tela. Carga moderada: nos picos, 7 a 8 de 10. Selim na altura do quadril.', video: V.maxcycle7 },
     ]
   },
   {
     type: 'warmup', label: 'Alongamento Final',
-    title: 'Soltura — Posterior · Glúteo · Peitoral', duration: '10-15s cada · ~2 min',
-    meta: 'Volta à calma, só a musculatura do dia. Segura 10 a 15 segundos e respira fundo.',
+    title: 'Soltura — Bíceps · Tríceps · Quadríceps', duration: '15s cada · ~2 min',
+    meta: 'Volta à calma, só a musculatura do dia. Segura 15 segundos e respira fundo.',
     exercises: [
-      { name: 'Alongamento de Posterior I', muscle: 'Posterior de coxa', duration: '10-15s/lado', equipment: 'Nenhum', tip: 'Dobra pelo quadril, sem forçar.', video: V.alongPosterior },
-      { name: 'Alongamento de Glúteos II', muscle: 'Glúteos', duration: '10-15s/lado', equipment: 'Colchonete', tip: 'Cruza uma perna sobre a outra e puxa a coxa.', video: V.alongGluteos },
-      { name: 'Alongamento de Peitoral', muscle: 'Peitoral', duration: '10-15s/lado', equipment: 'Nenhum', tip: 'Braço no batente, gira o tronco.', video: V.alongPeitoral },
+      { name: 'Mobilidade de Bíceps', muscle: 'Bíceps', duration: '15s/lado', equipment: 'Nenhum', tip: 'Braço esticado pra trás numa parede, gira o tronco devagar.', video: V.mobBiceps },
+      { name: 'Alongamento de Ombros e Tríceps', muscle: 'Ombros / Tríceps', duration: '15s/lado', equipment: 'Nenhum', tip: 'Puxa o cotovelo atrás da cabeça.', video: V.alongOmbroTriceps },
+      { name: 'Alongamento de Quadríceps I', muscle: 'Quadríceps', duration: '15s/lado', equipment: 'Nenhum', tip: 'Calcanhar no glúteo, joelhos juntos. Solta a perna depois da bike.', video: V.alongQuadriceps },
     ]
   },
 ];
@@ -644,13 +766,14 @@ function buildWeek() {
 }
 
 const TRAINING_SLOTS = [
-  { label: 'Treino A — Full Body em casa (agachamento + empurrar)', blocks: TREINO_A },
-  { label: 'Treino B — Full Body em casa (barra fixa + posterior)', blocks: TREINO_B },
-  { label: 'Treino C — Full Body em casa (stiff + argolas + búlgaro)', blocks: TREINO_C },
+  { label: 'Peito', blocks: TREINO_A },
+  { label: 'Perna + Ombros', blocks: TREINO_B },
+  { label: 'Costas + Abdômen', blocks: TREINO_C },
+  { label: 'Bíceps + Tríceps', blocks: TREINO_D },
 ];
 const ALL_DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
-const DAY_CONFIG_KEY = 'maxresults-ricardo-pedroni-recesso-days-v2';
-const DEFAULT_DAYS = ['Seg', 'Qua', 'Sex'];
+const DAY_CONFIG_KEY = 'maxresults-ricardo-pedroni-recesso3-days-v2';
+const DEFAULT_DAYS = ['Seg', 'Ter', 'Qui', 'Sex'];
 
 function loadDayConfig() {
   try { return JSON.parse(localStorage.getItem(DAY_CONFIG_KEY)) || DEFAULT_DAYS; }
@@ -679,7 +802,7 @@ function getWeekKey() {
 }
 
 
-const STORAGE_KEY = 'maxresults-ricardo-pedroni-recesso-' + getWeekKey() + '-v1';
+const STORAGE_KEY = 'maxresults-ricardo-pedroni-recesso3-' + getWeekKey() + '-v1';
 let currentDayIndex = 0;
 let completedExercises = loadProgress();
 
@@ -881,7 +1004,7 @@ function saveDayConfig() {
 }
 
 // ─── Finish Workout (partial) ───
-const FINISH_KEY = 'maxresults-ricardo-pedroni-recesso-finished-v1';
+const FINISH_KEY = 'maxresults-ricardo-pedroni-recesso3-finished-v1';
 
 function loadFinished() { try { return JSON.parse(localStorage.getItem(FINISH_KEY)||'{}'); } catch { return {}; } }
 
@@ -971,8 +1094,8 @@ function updateFinishButton() {
   }
 }
 
-const LOAD_KEY = 'maxresults-ricardo-pedroni-recesso-loads-v1';
-const REST_KEY = 'maxresults-ricardo-pedroni-recesso-rest-v1';
+const LOAD_KEY = 'maxresults-ricardo-pedroni-recesso3-loads-v1';
+const REST_KEY = 'maxresults-ricardo-pedroni-recesso3-rest-v1';
 function loadLoads() { try { return JSON.parse(localStorage.getItem(LOAD_KEY)||'{}'); } catch { return {}; } }
 function saveLoad(input) { const loads=loadLoads(); const k=input.dataset.loadKey; input.value.trim() ? loads[k]=input.value.trim() : delete loads[k]; localStorage.setItem(LOAD_KEY, JSON.stringify(loads)); }
 function restoreLoads() { const loads=loadLoads(); document.querySelectorAll('.load-input').forEach(i => { const k=i.dataset.loadKey; if (loads[k]) i.value=loads[k]; }); }
@@ -1101,8 +1224,8 @@ if (ASSESSMENT) { document.getElementById('assessPanel').innerHTML = renderAsses
 var _atg=document.getElementById('assessToggle'); if(_atg){ _atg.addEventListener('click', function(){ this.classList.toggle('open'); var _p=document.getElementById('assessPanel'); if(_p) _p.classList.toggle('open'); }); }
 
 // ─── Session Timer ───
-const TIMER_KEY = 'maxresults-ricardo-pedroni-recesso-timer-v1';
-const HISTORY_KEY = 'maxresults-ricardo-pedroni-recesso-history-v1';
+const TIMER_KEY = 'maxresults-ricardo-pedroni-recesso3-timer-v1';
+const HISTORY_KEY = 'maxresults-ricardo-pedroni-recesso3-history-v1';
 let timerInterval = null; let sessionStartTime = null;
 function loadTimerState() { try { return JSON.parse(localStorage.getItem(TIMER_KEY) || 'null'); } catch { return null; } }
 function saveTimerState(state) { if (state) localStorage.setItem(TIMER_KEY, JSON.stringify(state)); else localStorage.removeItem(TIMER_KEY); }
@@ -1117,7 +1240,7 @@ function restoreTimer() { const state=loadTimerState(); if(state&&state.start){ 
 restoreTimer();
 
 // ─── Avatar photo ───
-const AVATAR_KEY = 'maxresults-ricardo-pedroni-recesso-avatar-v1';
+const AVATAR_KEY = 'maxresults-ricardo-pedroni-recesso3-avatar-v1';
 function loadAvatar() {
   const data = localStorage.getItem(AVATAR_KEY);
   const circle = document.getElementById('avatarCircle');
