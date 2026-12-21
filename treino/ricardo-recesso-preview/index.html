@@ -369,13 +369,13 @@ const V = {
   flexao: 'https://vd.mfitpersonal.com.br/238/mp4/238.mp4',
   agachHalteres: 'https://vd.mfitpersonal.com.br/40/mp4/40.mp4',
   desenvNeutra: 'https://vd.mfitpersonal.com.br/155/mp4/155.mp4',
-  bulgaroHalteres: 'https://d2vfutiy2j6sqj.cloudfront.net/1/mp4/50mggo875mq_opt.mp4',
-  stiffHalter: 'https://vd.mfitpersonal.com.br/267/mp4/267.mp4',
+  afundoHalteres: 'https://vd.mfitpersonal.com.br/32/mp4/32.mp4',
+  sumoHalteres: 'https://vd.mfitpersonal.com.br/77/mp4/77.mp4',
+  terra: 'https://d2vfutiy2j6sqj.cloudfront.net/1/mp4/t9n5jfxgzxk_opt.mp4',
   elevLateral: 'https://vd.mfitpersonal.com.br/131/mp4/131.mp4',
   pantStepUni: 'https://vd.mfitpersonal.com.br/264/mp4/264.mp4',
   barraFixa: 'https://vd.mfitpersonal.com.br/543/mp4/543.mp4',
   ringRow: 'https://iframe.mediadelivery.net/embed/655450/867acd79-515d-462f-8a90-7557dc91453d',
-  remadaCurvadaBarra: 'https://vd.mfitpersonal.com.br/217/mp4/217.mp4',
   serrote: 'https://vd.mfitpersonal.com.br/210/mp4/210.mp4',
   abdInfra: 'https://vd.mfitpersonal.com.br/332/mp4/332.mp4',
   prancha: 'https://vd.mfitpersonal.com.br/852/mp4/852.mp4',
@@ -496,17 +496,18 @@ const TREINO_B = [
   },
   {
     type: 'warmup', label: 'Aquecimento Muscular',
-    title: 'Agachamento + Desenvolvimento (leve)', duration: '1 série leve cada · ~3 min',
+    title: 'Agachamento + Desenvolvimento + Afundo (leve)', duration: '1 série leve cada · ~3,5 min',
     meta: 'Os exercícios do dia com carga leve.',
     exercises: [
       { name: 'Agachamento com Halteres', muscle: 'Quadríceps / Glúteos', duration: '1x12 leve', equipment: 'Halteres', carga: 'Halteres leves (8 kg cada)', tip: 'Leve, amplitude confortável. Prepara joelho e quadril.', video: V.agachHalteres },
       { name: 'Desenvolvimento com Halteres (Pegada Neutra)', muscle: 'Ombros', duration: '1x12 leve', equipment: 'Halteres + banco', carga: 'Halteres leves (6 kg cada)', tip: 'Leve, só pra aquecer o ombro.', video: V.desenvNeutra },
+      { name: 'Afundo com Halteres', muscle: 'Quadríceps / Glúteos', duration: '1x8 leve cada perna', equipment: 'Nenhum', carga: 'Só o peso do corpo', tip: 'Sem halteres, amplitude confortável. Prepara o afundo com carga.', video: V.afundoHalteres },
     ]
   },
   {
     type: 'warmup', label: 'Mobilidade',
     title: 'Quadril + Posterior', duration: '~1,5 min',
-    meta: 'Rápida, prepara agachamento, búlgaro e stiff.',
+    meta: 'Rápida, prepara agachamento, afundo e sumô.',
     exercises: [
       { name: 'Mobilidade de Quadril Dinâmico', muscle: 'Quadril', duration: '1x8 cada lado', equipment: 'Nenhum', tip: 'Movimento amplo e controlado, sem forçar.', video: V.mobQuadril },
       { name: 'Hand to Toes', muscle: 'Posterior de coxa / Coluna', duration: '10 reps', equipment: 'Nenhum', tip: '10 repetições descendo as mãos em direção aos pés, sem forçar.', video: V.handToToes },
@@ -523,19 +524,19 @@ const TREINO_B = [
   },
   {
     type: 'lift', label: 'Solo + Mobilidade',
-    title: 'Búlgaro com Halteres ↔ Mobilidade de Ombros', duration: '4x10 cada perna · descanso ativo 90s',
-    meta: 'Búlgaro SOZINHO. No descanso, mobilidade de ombro (segmento oposto), sem cansar.',
+    title: 'Afundo com Halteres ↔ Mobilidade de Ombros', duration: '4x10 cada perna · descanso ativo 90s',
+    meta: 'Afundo no local SOZINHO. No descanso, mobilidade de ombro (segmento oposto), sem cansar.',
     exercises: [
-      { name: 'Búlgaro com Halteres', muscle: 'Quadríceps / Glúteos', duration: '4x10 cada perna', equipment: 'Halteres + banco', carga: '8 a 10 kg cada', tip: 'Pé de trás no banco, passo longo. Desce o joelho de trás em direção ao chão com o tronco firme e sobe pelo calcanhar da frente. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.bulgaroHalteres },
+      { name: 'Afundo com Halteres', muscle: 'Quadríceps / Glúteos', duration: '4x10 cada perna', equipment: 'Halteres', carga: '10 kg em cada mão', tip: 'Afundo no local: passo longo, desce o joelho de trás em direção ao chão com o tronco firme e sobe pelo calcanhar da frente. Faz as 10 de uma perna e troca. Se tiver espaço, pode fazer andando (walking lunges), mesma carga. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.afundoHalteres },
       { name: 'Mobilidade de Ombros', muscle: 'Ombros', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: movimento amplo e lento, 8 a 10 repetições.', video: V.mobOmbros },
     ]
   },
   {
     type: 'lift', label: 'Bi-Set 2',
-    title: 'Stiff com Halteres ↔ Elevação Lateral com Halteres', duration: '4x12 / 4x15 · descanso 60s',
-    meta: 'Posterior de coxa ↔ ombro, com os halteres no mesmo lugar.',
+    title: 'Agachamento Sumô com Halteres ↔ Elevação Lateral com Halteres', duration: '4x12 / 4x15 · descanso 60s',
+    meta: 'Perna (interno de coxa e glúteo) ↔ ombro, com os halteres no mesmo lugar. O posterior pesado fica pro terra da quinta.',
     exercises: [
-      { name: 'Stiff com Halteres', muscle: 'Posterior de coxa / Glúteos', duration: '4x12', equipment: 'Halteres', carga: '16 a 20 kg cada', tip: 'Joelhos levemente dobrados e parados. Leva o quadril pra trás com a coluna reta, halteres rente às coxas, até esticar atrás da coxa. Sobe apertando o glúteo.', video: V.stiffHalter },
+      { name: 'Agachamento Sumô com Halteres', muscle: 'Glúteos / Adutores / Quadríceps', duration: '4x12', equipment: 'Halteres', carga: '16 a 20 kg (1 halter segurado entre as pernas)', tip: 'Pés bem afastados e pontas pra fora. Desce reto, joelhos na direção da ponta do pé, e sobe apertando o glúteo. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.sumoHalteres },
       { name: 'Elevação Lateral com Halteres', muscle: 'Ombros (deltoide lateral)', duration: '4x15', equipment: 'Halteres', carga: '6 a 8 kg cada', tip: 'Cotovelos levemente dobrados. Sobe pela lateral até a linha do ombro e desce devagar, sem balançar. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.elevLateral },
     ]
   },
@@ -580,17 +581,17 @@ const TREINO_C = [
   },
   {
     type: 'warmup', label: 'Aquecimento Muscular',
-    title: 'Remada nas argolas + Remada curvada (leve)', duration: '1 série leve cada · ~3 min',
-    meta: 'As costas aquecem com os próprios exercícios do dia, leves.',
+    title: 'Remada nas argolas + Terra (leve)', duration: '1 série leve cada · ~3 min',
+    meta: 'Costas e posterior aquecem com os próprios exercícios do dia, leves.',
     exercises: [
       { name: 'Ring Row nas Argolas', muscle: 'Costas', duration: '1x10 leve', equipment: 'Argolas', carga: 'Peso do corpo, corpo bem em pé (fácil)', tip: 'Corpo quase em pé, puxa o peito até as argolas. Leve, prepara pra barra fixa.', video: V.ringRow },
-      { name: 'Remada Curvada com Barra Reta (Pegada Pronada)', muscle: 'Costas', duration: '1x12 leve', equipment: 'Barra', carga: 'Só a barra', tip: 'Só a barra, coluna neutra.', video: V.remadaCurvadaBarra },
+      { name: 'Levantamento Terra', muscle: 'Posterior / Glúteos / Costas', duration: '1x10 leve', equipment: 'Barra', carga: 'Só a barra', tip: 'Só a barra, pra ensaiar o movimento com a coluna neutra.', video: V.terra },
     ]
   },
   {
     type: 'warmup', label: 'Mobilidade',
     title: 'Dorsal + Posterior', duration: '~1 min',
-    meta: 'Rápida, solta as costas e o posterior antes da remada curvada.',
+    meta: 'Rápida, solta as costas e o posterior antes do terra.',
     exercises: [
       { name: 'Alongamento Dorsal II', muscle: 'Dorsais', duration: '15s/lado', equipment: 'Nenhum', tip: 'Segura num apoio e leva o quadril pra trás, alongando a lateral das costas.', video: V.alongDorsal },
       { name: 'Hand to Toes', muscle: 'Posterior de coxa / Coluna', duration: '10 reps', equipment: 'Nenhum', tip: '10 repetições descendo as mãos em direção aos pés, sem forçar.', video: V.handToToes },
@@ -607,11 +608,11 @@ const TREINO_C = [
   },
   {
     type: 'lift', label: 'Solo + Mobilidade',
-    title: 'Remada Curvada com Barra Reta (Pegada Pronada) ↔ Mobilidade de Quadril Dinâmico', duration: '4x10 · descanso ativo 90s',
-    meta: 'Remada SOZINHA. No descanso, mobilidade de quadril (segmento oposto), sem cansar.',
+    title: 'Levantamento Terra ↔ Mobilidade de Ombros', duration: '4x8 · descanso ativo 90s',
+    meta: 'Terra SOZINHO, carga moderada. No descanso, mobilidade de ombro, sem cansar.',
     exercises: [
-      { name: 'Remada Curvada com Barra Reta (Pegada Pronada)', muscle: 'Costas', duration: '4x10', equipment: 'Barra + anilhas', carga: '30 a 35 kg (barra + anilhas)', tip: 'Tronco inclinado à frente, coluna neutra, joelhos levemente dobrados. Puxa a barra até o umbigo levando os cotovelos pra trás, segura 1s e desce controlando. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.remadaCurvadaBarra },
-      { name: 'Mobilidade de Quadril Dinâmico', muscle: 'Quadril', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: 6 de cada lado, amplo e lento.', video: V.mobQuadril },
+      { name: 'Levantamento Terra', muscle: 'Posterior / Glúteos / Costas', duration: '4x8', equipment: 'Barra + anilhas', carga: '50 a 60 kg (barra + anilhas)', tip: 'Barra encostada na canela, coluna neutra e peito aberto. Empurra o chão com as pernas e sobe com a barra rente ao corpo; desce levando o quadril pra trás. Sentiu a lombar? Tira peso. Achou leve? Mais lento, não sobe o peso.', video: V.terra },
+      { name: 'Mobilidade de Ombros', muscle: 'Ombros', duration: 'no descanso', equipment: 'Nenhum', tip: 'Descanso ATIVO: movimento amplo e lento, 8 a 10 repetições.', video: V.mobOmbros },
     ]
   },
   {
