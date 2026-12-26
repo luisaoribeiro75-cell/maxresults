@@ -1031,6 +1031,41 @@
         </div>
       </div>
 
+      <!-- LIBERAÇÃO MÉDICA + DOCUMENTO (25/12/2026): sobe pro Google Drive pela mesma planilha das fotos -->
+      <div class="field" data-req="liberacao_medica">
+        <label>Você tem liberação do seu médico para fazer atividade física?</label>
+        <div class="hint">Se você faz acompanhamento médico (por exemplo reumatologista, cardiologista ou ortopedista), a liberação dele me ajuda a montar o treino com segurança.</div>
+        <div class="radio-group" data-name="liberacao_medica">
+          <label class="radio-option" onclick="selectRadio(this)">
+            <input type="radio" name="liberacao_medica" value="Sim, tenho o documento">
+            <span class="radio-dot"></span>
+            <span class="option-text">Sim, tenho o documento</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this)">
+            <input type="radio" name="liberacao_medica" value="O médico liberou, mas sem documento">
+            <span class="radio-dot"></span>
+            <span class="option-text">O médico liberou, mas não tenho documento</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this)">
+            <input type="radio" name="liberacao_medica" value="Vou pedir na próxima consulta">
+            <span class="radio-dot"></span>
+            <span class="option-text">Vou pedir na próxima consulta</span>
+          </label>
+          <label class="radio-option" onclick="selectRadio(this)">
+            <input type="radio" name="liberacao_medica" value="Não faço acompanhamento médico">
+            <span class="radio-dot"></span>
+            <span class="option-text">Não faço acompanhamento médico</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field" id="docMedicoField">
+        <label>Enviar documento médico (opcional)</label>
+        <div class="hint">Liberação, laudo ou receita. Pode ser foto ou PDF, até 3 arquivos. Fica guardado só comigo, em sigilo.</div>
+        <input type="file" id="docMedico" accept="image/*,application/pdf" multiple onchange="escolherDocs(this)" style="margin-top:8px;color:inherit;max-width:100%">
+        <div id="docMedicoLista" class="hint" style="margin-top:8px"></div>
+      </div>
+
       <div class="field">
         <label>Tem algum exercício que não consegue fazer ou tem dificuldade?</label>
         <input type="text" name="exercicio_dificuldade" placeholder="Ex: Levantamento terra, agachamento profundo...">
@@ -1300,6 +1335,8 @@ document.getElementById('anamneseForm').addEventListener('submit', function(e) {
   const PARQ_TXT = { parq_cardiaco: 'problema cardíaco', parq_dor_exercicio: 'dor no peito no exercício', parq_dor_repouso: 'dor no peito em repouso', parq_tontura: 'tontura/desmaio', parq_pressao: 'remédio de pressão/coração', parq_outra_razao: 'outra razão' };
   const parqSim = PARQ.filter(n => data[n] === 'Sim').map(n => PARQ_TXT[n]);
   msg += `*PAR-Q:* ${parqSim.length ? '⚠️ POSITIVO (' + parqSim.join(', ') + ') — exige liberação médica antes do treino' : 'todas as respostas Não'}\n`;
+  msg += `*Liberação médica:* ${data.liberacao_medica || '—'}\n`;
+  msg += `*Documento médico:* ${docsMedicos.length ? docsMedicos.length + ' arquivo(s) — subindo pro Google Drive (pasta MaxResults — Fotos de avaliação)' : 'nenhum enviado'}\n`;
   msg += `*Exercício difícil:* ${data.exercicio_dificuldade || '—'}\n`;
   msg += `*Nutricionista:* ${data.nutricionista || '—'}\n`;
   msg += `*Estresse:* ${data.estresse}\n\n`;
@@ -1332,12 +1369,79 @@ document.getElementById('anamneseForm').addEventListener('submit', function(e) {
   // Also open WhatsApp as backup
   const phone = '5541999775758';
   const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
-  window.open(url, '_blank');
+  const form = this;
+  const tela = document.getElementById('successScreen');
 
-  // Show success
-  this.style.display = 'none';
-  document.getElementById('successScreen').classList.add('visible');
+  if (!docsMedicos.length) {
+    window.open(url, '_blank');
+    form.style.display = 'none';
+    tela.classList.add('visible');
+    return;
+  }
+
+  // Com documento: sobe primeiro (abrir o WhatsApp antes mataria o envio no celular)
+  submitBtn.textContent = 'Enviando documento...';
+  subirDocs(WEBHOOK_URL, data.nome || 'Novo Aluno').then(res => {
+    form.style.display = 'none';
+    tela.classList.add('visible');
+    const box = document.createElement('p');
+    box.innerHTML = '<b>📎 Documento médico</b><br>' + res.map(r => r.nome + ': ' + (r.st === 'ok' ? '✅ recebido' : '❌ não subiu, me manda pelo WhatsApp')).join('<br>') +
+      '<br><br><a href="' + url + '" target="_blank" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#25D366;color:#fff;font-weight:700;text-decoration:none">Avisar o Luisão no WhatsApp</a>';
+    tela.appendChild(box);
+  });
 });
+
+/* ═══ DOCUMENTO MÉDICO: sobe sozinho pro Google Drive (mesma planilha das fotos) ═══ (25/12/2026) */
+let docsMedicos = [];
+function escolherDocs(input) {
+  const ok = [], fora = [];
+  Array.from(input.files || []).slice(0, 3).forEach(f => {
+    const tipoOk = f.type.startsWith('image/') || f.type === 'application/pdf';
+    if (!tipoOk) fora.push(f.name + ' (tipo não aceito)');
+    else if (f.type === 'application/pdf' && f.size > 15 * 1024 * 1024) fora.push(f.name + ' (PDF acima de 15 MB)');
+    else ok.push(f);
+  });
+  docsMedicos = ok;
+  document.getElementById('docMedicoLista').innerHTML =
+    ok.map(f => '📎 ' + f.name).join('<br>') + (fora.length ? '<br><span style="color:#e5484d">Não vai: ' + fora.join(', ') + '</span>' : '');
+}
+function reduzirImagem(file, max = 2000, q = 0.85) {
+  return new Promise((ok, erro) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      ok(c.toDataURL('image/jpeg', q).split(',')[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); erro(new Error('não consegui ler a imagem')); };
+    img.src = u;
+  });
+}
+function lerBase64(file) {
+  return new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => erro(new Error('não consegui ler o arquivo')); r.readAsDataURL(file); });
+}
+async function subirDocs(urlApi, aluna) {
+  const d = new Date(), data = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const res = [];
+  for (let i = 0; i < docsMedicos.length; i++) {
+    const f = docsMedicos[i], pdf = f.type === 'application/pdf';
+    let st = 'erro';
+    try {
+      const b64 = pdf ? await lerBase64(f) : await reduzirImagem(f);
+      for (let t = 1; t <= 3 && st !== 'ok'; t++) {
+        try {
+          const r = await fetch(urlApi, { method: 'POST', body: JSON.stringify({ tipo: 'foto', aluna: aluna + ' — documento médico', data, angulo: 'liberacao-medica-' + (i + 1) + (pdf ? '-pdf' : ''), mime: pdf ? 'application/pdf' : 'image/jpeg', b64 }) });
+          const j = await r.json();
+          if (j && j.ok && j.bytes) st = 'ok'; else st = (j && j.erro) || 'resposta estranha';
+        } catch (e) { st = e.message || 'sem internet?'; }
+        if (st !== 'ok') await new Promise(z => setTimeout(z, 1500 * t));
+      }
+    } catch (e) { st = e.message; }
+    res.push({ nome: f.name, st });
+  }
+  return res;
+}
 
 updateProgress();
 </script>
