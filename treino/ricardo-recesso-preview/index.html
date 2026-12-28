@@ -435,7 +435,7 @@ html.lr-embed body::before,html.lr-embed body::after{display:none}
 const ATHLETE = 'Ricardo';
 const WEEKLY_GOALS = [
   { icon: '🏠', type: 'strength', text: '<strong>Recesso (21/12 a 04/01) em casa, 4 dias:</strong> Seg PEITO · Ter PERNA + OMBROS · <strong>Qua descanso</strong> · Qui COSTAS + ABDÔMEN · Sex BÍCEPS + TRÍCEPS. Feriado no dia? Use "Adiar pra amanhã".' },
-  { icon: '🏋️', type: 'strength', text: '<strong>Como é cada treino:</strong> aquecimento com os próprios exercícios, mobilidade, um bi-set, um exercício sozinho alternado com mobilidade no descanso, outro bi-set e um finalizador. Tudo em 4 séries. No fim, 1 música do <strong>MaxCycle #2</strong> na bike.' },
+  { icon: '🏋️', type: 'strength', text: '<strong>Como é cada treino:</strong> aquecimento com os próprios exercícios, mobilidade, um bi-set, um exercício sozinho alternado com mobilidade no descanso, outro bi-set e um finalizador <em>(na terça: panturrilha no lugar da mobilidade, sem finalizador)</em>. Tudo em 4 séries. No fim, 1 música do <strong>MaxCycle #2</strong> na bike.' },
   { icon: '⚖️', type: 'assessment', text: '<strong>Você vai treinar sozinho: carga MODERADA.</strong> Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim. Grande amplitude e velocidade lenta.' },
   { icon: '💡', type: 'strength', text: '<strong>Carga sugerida:</strong> é uma referência — pode variar conforme os seus halteres e anilhas. Teste e anote no campo kg de cada exercício.' },
 ];
@@ -608,7 +608,7 @@ const TREINO_B = [
     title: 'Agachamento Livre com Barra ↔ Elevação Lateral Unilateral na Polia Baixa neutra', duration: '4x12 / 4x12 cada lado · descanso 90s',
     meta: 'Perna ↔ ombro (MMII ↔ MMSS). Devolve a barra no suporte e, ali do lado, faz a elevação lateral no elástico.',
     exercises: [
-      { name: 'Agachamento Livre com Barra', muscle: 'Quadríceps / Glúteos', duration: '4x12', equipment: 'Barra + anilhas + suporte de supino', carga: '40 a 50 kg contando a barra', tip: 'Barra apoiada nas costas (no trapézio, não no pescoço). Regule o suporte na altura do meio do peito pra tirar e devolver a barra com segurança. Pés na largura do ombro, pontas levemente pra fora. Desce em 3 segundos até a coxa passar da linha do joelho, peito aberto, e sobe firme. Sozinho: travas na barra e nunca até a falha (para 2 repetições antes). Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.agachBarra },
+      { name: 'Agachamento Livre com Barra', muscle: 'Quadríceps / Glúteos', duration: '4x12', equipment: 'Barra + anilhas + suporte de supino', carga: '40 a 50 kg contando a barra', tip: 'Barra apoiada nas costas (no trapézio, não no pescoço). Regule o suporte na altura do meio do peito pra tirar e devolver a barra com segurança. Pés na largura do ombro, pontas levemente pra fora. Desce em 3 segundos até a coxa passar da linha do joelho, peito aberto, e sobe firme. Sozinho: travas na barra e nunca até a falha (para 2 repetições antes). Se travar no fundo: não force. Com as travas na barra e ninguém atrás de você, solte a barra pra trás (despeje a barra) e saia pra frente. Por isso deixe o espaço atrás livre antes de começar. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.agachBarra },
       { name: 'Elevação Lateral Unilateral na Polia Baixa neutra', muscle: 'Ombros (deltoide lateral)', duration: '4x12 cada lado', equipment: 'Power band (elástico)', carga: 'Elástico médio', tip: 'Você não tem polia: faça com o power band (elástico) no lugar do cabo. Pise numa ponta com o pé do lado oposto ao braço que trabalha e segure a outra ponta na frente do corpo. Sobe pela lateral até a linha do ombro, cotovelo levemente dobrado, segura 1s e desce devagar sem deixar o elástico afrouxar. Faz as 12 de um lado e troca.', video: V.elevLatUniPolia },
     ]
   },
@@ -618,7 +618,7 @@ const TREINO_B = [
     meta: 'Pedido do Luisão só neste treino: em vez da mobilidade no descanso, panturrilha. Mesma barra nas costas, sem devolver no suporte: termina o afundo, sobe a ponta dos pés na anilha e faz a panturrilha.',
     exercises: [
       { name: 'Afundo com Barra Livre', muscle: 'Quadríceps / Glúteos', duration: '4x10 cada perna', equipment: 'Barra + anilhas + suporte de supino', carga: '30 a 35 kg contando a barra', tip: 'Barra apoiada nas costas (no trapézio). Afundo no local: passo longo, desce o joelho de trás em direção ao chão com o tronco firme e sobe pelo calcanhar da frente. Faz as 10 de uma perna e troca. Sozinho: travas na barra e sem ir até a falha. Achou leve? Não sobe o peso: faz mais lento, descendo bem e subindo até o fim.', video: V.afundoBarra },
-      { name: 'Panturrilha no Smith com Step', muscle: 'Panturrilha', duration: '4x15-20', equipment: 'Barra livre + anilha no chão', carga: 'A mesma barra do afundo (30 a 35 kg)', tip: 'Você não tem Smith: faça com a barra livre nas costas e a ponta dos pés em cima de uma anilha, calcanhar pra fora. Amplitude total: desce o calcanhar até alongar bem a panturrilha, sobe o máximo na ponta dos pés e segura 1s em cima. Achou leve? Segura 2s em cima e desce mais devagar.', video: V.pantSmithStep },
+      { name: 'Panturrilha no Smith com Step', muscle: 'Panturrilha', duration: '4x15-20', equipment: 'Barra livre + anilha no chão', carga: 'A mesma barra do afundo (30 a 35 kg)', tip: 'Você não tem Smith: faça com a barra livre nas costas e a ponta dos pés em cima de uma anilha, calcanhar pra fora. Amplitude total: desce o calcanhar até alongar bem a panturrilha, sobe o máximo na ponta dos pés e segura 1s em cima. Faça perto do suporte ou de uma parede; se perder o equilíbrio, desce o calcanhar e devolve a barra no suporte. Achou leve? Segura 2s em cima e desce mais devagar.', video: V.pantSmithStep },
     ]
   },
   {
@@ -1202,6 +1202,8 @@ function updateWeekBadge() {
   const last = new Date(w[w.length-1].date);
   badge.textContent = 'Sem ' + pad(first.getDate()) + ' ' + MONTHS[first.getMonth()] + ' — ' + pad(last.getDate()) + ' ' + MONTHS[last.getMonth()];
 }
+// v5 (28/12/2026): apaga UMA vez só as cargas salvas da TERÇA (Perna + Ombros), que mudou de exercícios
+(function(){try{var F='maxresults-ricardo-pedroni-recesso3-migr-v5-ter';if(localStorage.getItem(F))return;var L=JSON.parse(localStorage.getItem(LOAD_KEY)||'{}');var dis=[];WEEK_SCHEDULE.forEach(function(d,i){if(!d.rest&&d.label==='Perna + Ombros')dis.push(i);});Object.keys(L).forEach(function(k){if(dis.some(function(i){return k.indexOf(i+'-')===0;}))delete L[k];});localStorage.setItem(LOAD_KEY,JSON.stringify(L));localStorage.setItem(F,'1');}catch(e){}})();
 currentDayIndex = findCurrentDay();
 updateWeekBadge();
 render();
