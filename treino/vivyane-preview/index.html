@@ -381,10 +381,9 @@ const WEEKLY_GOALS = [
 const V = {
   giros: 'https://d2vfutiy2j6sqj.cloudfront.net/13341/mp4/8d76rg3vbsm_opt.mp4',
   balanco: 'https://d2vfutiy2j6sqj.cloudfront.net/13341/mp4/d508q2wlkh_opt.mp4',
-  mobQuadrilDin: 'https://vd.mfitpersonal.com.br/v2/1062/mp4/1062_opt.mp4',
-  alongGluteos2: 'https://vd.mfitpersonal.com.br/83/mp4/83.mp4',
-  alongGluteos3: 'https://vd.mfitpersonal.com.br/100/mp4/100.mp4',
-  mobToracica1: 'https://vd.mfitpersonal.com.br/283/mp4/283.mp4',
+  flexQuadrilPe: 'https://vd.mfitpersonal.com.br/628/mp4/628.mp4',
+  alongPernasSentado: 'https://vd.mfitpersonal.com.br/v2/1165/mp4/1165_opt.mp4',
+  mobToracica5: 'https://vd.mfitpersonal.com.br/303/mp4/303.mp4',
   alongDorsais: 'https://vd.mfitpersonal.com.br/v2/1136/mp4/1136_opt.mp4',
   alongOmbros: 'https://vd.mfitpersonal.com.br/89/mp4/89.mp4',
   alongPeitoral: 'https://vd.mfitpersonal.com.br/v2/1168/mp4/1168_opt.mp4',
@@ -401,7 +400,7 @@ const V = {
   perdigueiro: 'https://vd.mfitpersonal.com.br/310/mp4/310.mp4',
   aducaoMaquina: 'https://vd.mfitpersonal.com.br/514/mp4/514.mp4',
   tricepsCorda: 'https://vd.mfitpersonal.com.br/418/mp4/418.mp4',
-  remadaMaqNeutra: 'https://vd.mfitpersonal.com.br/540/mp4/540.mp4',
+  remadaBaixaTriangulo: 'https://vd.mfitpersonal.com.br/576/mp4/576.mp4',
   cadeiraFlexora: 'https://vd.mfitpersonal.com.br/502/mp4/502.mp4',
   roscaMarteloSentado: 'https://vd.mfitpersonal.com.br/121/mp4/121.mp4',
   abducaoPoliaUni: 'https://vd.mfitpersonal.com.br/455/mp4/455.mp4',
@@ -426,11 +425,11 @@ const ARTIC = {
 const MOB = {
   type: 'warmup', label: 'Mobilidade',
   title: 'Quadril · Glúteo · Coluna', duration: '~4 min',
-  meta: 'Fixo em todo treino: solta o quadril e a coluna antes da carga',
+  meta: 'Fixo em todo treino, tudo em pé ou sentada: solta o quadril e a coluna antes da carga',
   exercises: [
-    { name: 'Mobilidade de Quadril Dinâmico', muscle: 'Quadril', duration: '6 reps/lado', equipment: 'Nenhum (apoio)', tip: 'Faça EM PÉ, segurando num apoio: passo à frente e leva o quadril pra frente devagar, voltando em seguida. Sem dor no joelho; se incomodar, passo menor.', video: V.mobQuadrilDin },
-    { name: 'Alongamento de Glúteos II', muscle: 'Glúteos / Quadril', duration: '20s/lado', equipment: 'Colchonete', tip: 'Deitada de barriga pra cima, cabeça apoiada: cruza o tornozelo sobre o joelho da outra perna e puxa devagar em direção ao peito. Respira fundo. (Pode fazer sentada num banco, cruzando a perna e inclinando o tronco só um pouco, com a coluna reta.)', video: V.alongGluteos2 },
-    { name: 'Mobilidade Torácica I', muscle: 'Coluna', duration: '6 reps/lado', equipment: 'Colchonete', tip: 'Gira o tronco devagar, sem forçar a lombar e sem baixar a cabeça. Movimento pequeno e controlado.', video: V.mobToracica1 },
+    { name: 'Flexão de Quadril em Pé', muscle: 'Quadril', duration: '10/perna', equipment: 'Nenhum (apoio na parede ou na máquina)', tip: 'Em pé, segurando num apoio, tronco reto. Sobe o joelho à frente até onde for confortável e desce devagar, alternando o ritmo bem tranquilo. O vídeo usa um elástico no pé: aqui é SEM elástico, só pra soltar o quadril.', video: V.flexQuadrilPe },
+    { name: 'Alongamento de Pernas sentado', muscle: 'Glúteos / Quadril', duration: '20s/lado', equipment: 'Banco ou cadeira', tip: 'Sentada, coluna reta: cruza o tornozelo sobre o joelho da outra perna (o "4") e fica ali respirando, sentindo o glúteo. Se quiser mais, inclina o tronco só um pouco à frente, com a coluna reta e a cabeça alta. Sem dor no joelho.', video: V.alongPernasSentado },
+    { name: 'Mobilidade Torácica V', muscle: 'Coluna', duration: '8 reps/lado', equipment: 'Bastão (ou só as mãos no peito)', tip: 'Em pé, pés afastados, bastão apoiado atrás dos ombros. Gira o tronco devagar pra um lado e pro outro, quadril parado e cabeça alta. Movimento controlado, sem tranco.', video: V.mobToracica5 },
   ]
 };
 
@@ -470,7 +469,7 @@ const BISET_A_2 = {
   meta: 'Costas + lateral do glúteo. Caneleira ao lado do puxador. Descanso 60–90s ao fim do par.',
   exercises: [
     { name: 'Puxada Neutra triangulo', muscle: 'Costas', duration: '2–3x 12', equipment: 'Puxador + triângulo', tip: 'Sentada, coxas presas no apoio, tronco quase reto. Puxa o triângulo até o peito levando os cotovelos pra baixo e volta devagar. ' + AR + ' ' + SER, video: V.puxadaTriangulo, carga: '15 a 20 kg' },
-    { name: 'Abdução de Quadril em Pé com Caneleira', muscle: 'Glúteo médio', duration: '2–3x 12 cada perna', equipment: 'Caneleira (ao lado do puxador)', tip: 'Em pé, segurando no puxador. Abre a perna de lado, sem inclinar o tronco, e volta devagar. Joelho da perna de apoio levemente solto.', video: V.abducaoPeCaneleira, carga: '1 a 2 kg' },
+    { name: 'Abdução de Quadril em Pé com Caneleira', muscle: 'Glúteo médio', duration: '2–3x 12 cada perna', equipment: 'Caneleira (ao lado do puxador)', tip: 'Em pé, segurando no puxador. Abre a perna de lado, sem inclinar o tronco, e volta devagar. Joelho da perna de apoio levemente solto. ' + AR, video: V.abducaoPeCaneleira, carga: '1 a 2 kg' },
   ]
 };
 
@@ -480,7 +479,7 @@ const BISET_A_3 = {
   meta: 'Glúteo + ombro, sentada nos dois. Halteres leves no chão ao lado da máquina. Descanso 60–90s ao fim do par.',
   exercises: [
     { name: 'Abdução de Quadril Máquina', muscle: 'Glúteo médio', duration: '2–3x 15', equipment: 'Máquina abdutora', tip: 'Costas apoiadas no encosto. Abre as pernas controlando, segura 1 segundo aberta e fecha devagar. ' + AR + ' ' + SER, video: V.abducaoMaquina, carga: '20 a 25 kg' },
-    { name: 'Elevacão Lateral Sentado com Halteres', muscle: 'Ombros', duration: '2–3x 12', equipment: 'Halteres leves (no chão, ao lado)', tip: 'Sentada num banco ao lado, coluna reta. Sobe os braços pelos lados até a altura do ombro, cotovelos levemente dobrados, e desce devagar.', video: V.elevLateralSentado, carga: '1 a 2 kg cada' },
+    { name: 'Elevacão Lateral Sentado com Halteres', muscle: 'Ombros', duration: '2–3x 12', equipment: 'Halteres leves (no chão, ao lado)', tip: 'Sentada num banco ao lado, coluna reta. Sobe os braços pelos lados até a altura do ombro, cotovelos levemente dobrados, e desce devagar. ' + AR, video: V.elevLateralSentado, carga: '1 a 2 kg cada' },
   ]
 };
 
@@ -489,7 +488,7 @@ const SOLTURA_A = {
   title: 'Soltura — Glúteo · Costas · Ombro', duration: '~3 min',
   meta: '10s cada, respirando fundo — só o que trabalhou hoje',
   exercises: [
-    { name: 'Alongamento de Glúteos III', muscle: 'Glúteos', duration: '10s/lado', equipment: 'Colchonete', tip: '10 segundos cada lado, sem forçar.', video: V.alongGluteos3 },
+    { name: 'Alongamento de Pernas sentado', muscle: 'Glúteos', duration: '10s/lado', equipment: 'Banco ou cadeira', tip: 'Sentada, cruza o tornozelo sobre o joelho da outra perna e segura 10 segundos cada lado, coluna reta.', video: V.alongPernasSentado },
     { name: 'Alongamento de Dorsais I', muscle: 'Costas', duration: '10s', equipment: 'Nenhum', tip: '10 segundos, em pé, sem descer a cabeça.', video: V.alongDorsais },
     { name: 'Alongamento de Ombros', muscle: 'Ombros', duration: '10s/lado', equipment: 'Nenhum', tip: '10 segundos cada lado.', video: V.alongOmbros },
   ]
@@ -512,7 +511,7 @@ const BISET_B_1 = {
   meta: 'Peito + abdômen/coluna. Colchonete no chão ao lado da máquina. Descanso 60–90s ao fim do par.',
   exercises: [
     { name: 'Supino Máquina Inclinado (Pegada Neutra)', muscle: 'Peitoral', duration: '2–3x 12', equipment: 'Máquina de supino inclinado', tip: 'Sentada, costas apoiadas, pegador na altura do peito. Empurra sem travar o cotovelo e volta devagar. ' + AR + ' ' + SER, video: V.supinoInclMaqNeutra, carga: '10 a 15 kg' },
-    { name: 'Perdigueiro Alternado', muscle: 'Abdômen / Coluna', duration: '2–3x 8 cada lado', equipment: 'Colchonete (ao lado da máquina)', tip: 'Em 4 apoios, cabeça alinhada com as costas (olhando pro chão, sem baixar a cabeça). Estica braço e perna opostos devagar, segura 2 segundos e volta. Coluna parada.', video: V.perdigueiro, carga: 'Peso do corpo' },
+    { name: 'Perdigueiro Alternado', muscle: 'Abdômen / Coluna', duration: '2–3x 8 cada lado', equipment: 'Colchonete (ao lado da máquina)', tip: 'Em 4 apoios, cabeça alinhada com as costas (olhando pro chão, sem baixar a cabeça). Estica braço e perna opostos devagar, segura 2 segundos e volta. Coluna parada. ' + AR, video: V.perdigueiro, carga: 'Peso do corpo' },
   ]
 };
 
@@ -522,7 +521,7 @@ const BISET_B_2 = {
   meta: 'Parte interna da coxa + ombro, sentada nos dois. Halteres leves ao lado da máquina. Descanso 60–90s ao fim do par.',
   exercises: [
     { name: 'Adução de Quadril Máquina', muscle: 'Adutores', duration: '2–3x 15', equipment: 'Máquina adutora', tip: 'Costas apoiadas. Fecha as pernas controlando e abre devagar, sem forçar a abertura. ' + AR + ' ' + SER, video: V.aducaoMaquina, carga: '20 a 25 kg' },
-    { name: 'Elevacão Lateral Sentado com Halteres', muscle: 'Ombros', duration: '2–3x 12', equipment: 'Halteres leves (no chão, ao lado)', tip: 'Sentada num banco ao lado, coluna reta. Sobe os braços pelos lados até a altura do ombro e desce devagar.', video: V.elevLateralSentado, carga: '1 a 2 kg cada' },
+    { name: 'Elevacão Lateral Sentado com Halteres', muscle: 'Ombros', duration: '2–3x 12', equipment: 'Halteres leves (no chão, ao lado)', tip: 'Sentada num banco ao lado, coluna reta. Sobe os braços pelos lados até a altura do ombro e desce devagar. ' + AR, video: V.elevLateralSentado, carga: '1 a 2 kg cada' },
   ]
 };
 
@@ -532,7 +531,7 @@ const BISET_B_3 = {
   meta: 'Glúteo + braço, nos 2 lados do MESMO crossover, em pé. Descanso 60–90s ao fim do par.',
   exercises: [
     { name: 'Glúteos Coice na Polia Pernas Estendidas', muscle: 'Glúteos', duration: '2–3x 12 cada perna', equipment: 'Polia baixa + caneleira (crossover)', tip: 'Em pé, segurando no aparelho, tronco reto. Leva a perna esticada pra trás apertando o glúteo e volta devagar, sem arquear a lombar. ' + AR + ' ' + SER, video: V.coicePoliaEstendidas, carga: '2,5 a 5 kg' },
-    { name: 'Tríceps na Polia com Corda', muscle: 'Tríceps', duration: '2–3x 12', equipment: 'Polia alta + corda (mesmo crossover)', tip: 'Em pé, tronco reto, cotovelos colados no corpo. Estende os braços pra baixo e volta devagar.', video: V.tricepsCorda, carga: '5 a 7,5 kg' },
+    { name: 'Tríceps na Polia com Corda', muscle: 'Tríceps', duration: '2–3x 12', equipment: 'Polia alta + corda (mesmo crossover)', tip: 'Em pé, tronco reto, cotovelos colados no corpo. Estende os braços pra baixo e volta devagar. ' + AR, video: V.tricepsCorda, carga: '5 a 7,5 kg' },
   ]
 };
 
@@ -542,7 +541,7 @@ const SOLTURA_B = {
   meta: '10s cada, respirando fundo — só o que trabalhou hoje',
   exercises: [
     { name: 'Alongamento de Peitoral', muscle: 'Peitoral', duration: '10s', equipment: 'Nenhum', tip: '10 segundos.', video: V.alongPeitoral },
-    { name: 'Alongamento de Glúteos II', muscle: 'Glúteos', duration: '10s/lado', equipment: 'Colchonete', tip: '10 segundos cada lado, cabeça apoiada.', video: V.alongGluteos2 },
+    { name: 'Alongamento de Pernas sentado', muscle: 'Glúteos', duration: '10s/lado', equipment: 'Banco ou cadeira', tip: 'Sentada, cruza o tornozelo sobre o joelho da outra perna e segura 10 segundos cada lado, coluna reta.', video: V.alongPernasSentado },
     { name: 'Alongamento de Ombros e Tríceps', muscle: 'Ombros / Tríceps', duration: '10s/lado', equipment: 'Nenhum', tip: '10 segundos cada lado.', video: V.alongOmbroTriceps },
   ]
 };
@@ -550,21 +549,21 @@ const SOLTURA_B = {
 // ══════════════════ TREINO C — Costas + Posterior + Glúteos + Core ══════════════════
 const AQUEC_C = {
   type: 'warmup', label: 'Aquecimento Muscular',
-  title: 'Remada Máquina + Cadeira Flexora (leve)', duration: '~2 min',
+  title: 'Remada Baixa + Cadeira Flexora (leve)', duration: '~2 min',
   meta: 'Série bem leve dos primeiros exercícios do dia',
   exercises: [
-    { name: 'Remada Máquina (Pegada Neutra) (leve)', muscle: 'Costas', duration: '1x12', equipment: 'Máquina de remada', tip: 'Carga mínima, só pra aquecer as costas.', video: V.remadaMaqNeutra },
+    { name: 'Remada Baixa Triangulo (leve)', muscle: 'Costas', duration: '1x12', equipment: 'Remada baixa na polia (sentada) + triângulo', tip: 'Carga mínima, só pra aquecer as costas.', video: V.remadaBaixaTriangulo },
     { name: 'Cadeira Flexora (leve)', muscle: 'Posterior de coxa', duration: '1x12', equipment: 'Cadeira flexora', tip: 'Bem leve, amplitude confortável.', video: V.cadeiraFlexora },
   ]
 };
 
 const BISET_C_1 = {
   type: 'lift', label: 'Bi-Set 1',
-  title: 'Remada Máquina (Pegada Neutra) ↔ Abdução de Quadril em Pé com Caneleira', duration: '2–3x 12 / 12 cada perna · Sem descanso no par',
-  meta: 'Costas + lateral do glúteo. Caneleira ao lado da máquina. Descanso 60–90s ao fim do par.',
+  title: 'Remada Baixa Triangulo ↔ Abdução de Quadril em Pé com Caneleira', duration: '2–3x 12 / 12 cada perna · Sem descanso no par',
+  meta: 'Costas + lateral do glúteo. Caneleira ao lado da remada baixa. Descanso 60–90s ao fim do par.',
   exercises: [
-    { name: 'Remada Máquina (Pegada Neutra)', muscle: 'Costas', duration: '2–3x 12', equipment: 'Máquina de remada', tip: 'Sentada, peito no apoio sem apertar a barriga, coluna reta. Puxa levando os cotovelos pra trás e volta devagar. ' + AR + ' ' + SER, video: V.remadaMaqNeutra, carga: '15 a 20 kg' },
-    { name: 'Abdução de Quadril em Pé com Caneleira', muscle: 'Glúteo médio', duration: '2–3x 12 cada perna', equipment: 'Caneleira (ao lado da máquina)', tip: 'Em pé, segurando na máquina. Abre a perna de lado sem inclinar o tronco e volta devagar.', video: V.abducaoPeCaneleira, carga: '1 a 2 kg' },
+    { name: 'Remada Baixa Triangulo', muscle: 'Costas', duration: '2–3x 12', equipment: 'Remada baixa na polia (sentada, sem apoio no peito) + triângulo', tip: 'Sentada, pés na plataforma com os joelhos levemente dobrados (sem esticar), tronco reto e parado. Puxa o triângulo até a barriga levando os cotovelos pra trás e volta devagar, sem deixar o tronco ir pra frente. ' + AR + ' ' + SER, video: V.remadaBaixaTriangulo, carga: '15 a 20 kg' },
+    { name: 'Abdução de Quadril em Pé com Caneleira', muscle: 'Glúteo médio', duration: '2–3x 12 cada perna', equipment: 'Caneleira (no chão, ao lado)', tip: 'Em pé, segurando na remada baixa. Abre a perna de lado sem inclinar o tronco e volta devagar. ' + AR, video: V.abducaoPeCaneleira, carga: '1 a 2 kg' },
   ]
 };
 
@@ -574,7 +573,7 @@ const BISET_C_2 = {
   meta: 'Posterior de coxa + braço, sentada nos dois. Halteres no chão ao lado da cadeira. Descanso 60–90s ao fim do par.',
   exercises: [
     { name: 'Cadeira Flexora', muscle: 'Posterior de coxa', duration: '2–3x 12', equipment: 'Cadeira flexora (sentada)', tip: 'Sentada, costas apoiadas. Puxa o rolo pra baixo dobrando os joelhos e volta DEVAGAR, parando antes de esticar o joelho todo. Qualquer dor no joelho: diminui o movimento; se continuar, pula e me avisa. ' + AR + ' ' + SER, video: V.cadeiraFlexora, carga: '10 a 15 kg' },
-    { name: 'Rosca Martelo Sentado com Halteres', muscle: 'Bíceps', duration: '2–3x 12', equipment: 'Halteres (no chão, ao lado)', tip: 'Sentada num banco ao lado. Palmas viradas uma pra outra, cotovelos colados no corpo. Sobe e desce devagar, sem balançar.', video: V.roscaMarteloSentado, carga: '2 a 4 kg cada' },
+    { name: 'Rosca Martelo Sentado com Halteres', muscle: 'Bíceps', duration: '2–3x 12', equipment: 'Halteres (no chão, ao lado)', tip: 'Sentada num banco ao lado. Palmas viradas uma pra outra, cotovelos colados no corpo. Sobe e desce devagar, sem balançar. ' + AR, video: V.roscaMarteloSentado, carga: '2 a 4 kg cada' },
   ]
 };
 
@@ -594,8 +593,8 @@ const SOLTURA_C = {
   meta: '10s cada, respirando fundo — só o que trabalhou hoje',
   exercises: [
     { name: 'Alongamento de Dorsais I', muscle: 'Costas', duration: '10s', equipment: 'Nenhum', tip: '10 segundos, em pé, sem descer a cabeça.', video: V.alongDorsais },
-    { name: 'Alongamento de Posterior I', muscle: 'Posterior de coxa', duration: '10s', equipment: 'Nenhum', tip: '10 segundos, sem descer a cabeça abaixo do quadril e sem forçar o joelho.', video: V.alongPosterior1 },
-    { name: 'Alongamento de Glúteos III', muscle: 'Glúteos', duration: '10s/lado', equipment: 'Colchonete', tip: '10 segundos cada lado.', video: V.alongGluteos3 },
+    { name: 'Alongamento de Posterior I', muscle: 'Posterior de coxa', duration: '10s/lado', equipment: 'Colchonete', tip: 'Deitada de barriga pra cima, cabeça apoiada, uma perna dobrada com o pé no chão. Sobe a outra perna e segura atrás da coxa, 10 segundos cada lado. O joelho de cima pode ficar levemente dobrado: sem forçar o esticar. Não faça logo depois de comer.', video: V.alongPosterior1 },
+    { name: 'Alongamento de Pernas sentado', muscle: 'Glúteos', duration: '10s/lado', equipment: 'Banco ou cadeira', tip: 'Sentada, cruza o tornozelo sobre o joelho da outra perna e segura 10 segundos cada lado, coluna reta.', video: V.alongPernasSentado },
   ]
 };
 
@@ -1013,7 +1012,7 @@ const ASSESSMENT = {
     leanMass: 56.5, fatMass: 26.95, rcq: 0.66,
     sumSkinfolds: 175.8,
   },
-  objective: 'Emagrecimento',
+  objective: 'Saúde e qualidade de vida',
   emphasis: 'Glúteos + Pernas',
 };
 
