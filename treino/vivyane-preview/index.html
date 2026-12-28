@@ -371,7 +371,7 @@ const WEEKLY_GOALS = [
   { icon: '🧭', type: 'strength', text: '<strong>Tudo simples de executar:</strong> máquinas e polia, que guiam o movimento. Cada exercício tem vídeo: assista antes da 1ª série. Movimento bonito vale mais que carga.' },
   { icon: '📈', type: 'strength', text: '<strong>Progressão bem gradual:</strong> semanas 1 e 2 = 2 séries de cada exercício; da 3ª semana em diante = 3 séries. Carga sempre moderada, sobrando 3 ou 4 repetições. Só sobe o peso quando ficar fácil fazer todas as séries.' },
   { icon: '🍽️', type: 'assessment', text: '<strong>Horário:</strong> treine pelo menos <strong>2 horas depois de uma refeição grande</strong>. Se estiver há muitas horas sem comer, faça um lanche leve antes. Leve água e beba aos poucos.' },
-  { icon: '🛡️', type: 'assessment', text: '<strong>Cuidados deste treino:</strong> sem saltos nem impacto · nenhuma posição com a cabeça abaixo do quadril · sem abdominal de dobrar o tronco · <strong>nunca prenda a respiração</strong> (solta o ar na força). Nada de esticar o joelho com carga.' },
+  { icon: '🛡️', type: 'assessment', text: '<strong>Cuidados deste treino:</strong> sem saltos nem impacto · nenhuma posição com a cabeça abaixo do quadril · sem abdominal de dobrar o tronco · <strong>nunca prenda a respiração</strong> (solta o ar na força). Perna com <strong>amplitude curta no começo</strong> (leg press e agachamento até ~90° nas semanas 1 e 2), aumentando aos poucos se não doer.' },
   { icon: '🚦', type: 'assessment', text: '<strong>Sinal pra parar:</strong> tontura, enjoo ou calor demais → pare, sente e respire até passar. Dor na barriga ou no pé da barriga, sangramento, ou dor no joelho → pare o treino e me avise.' },
   { icon: '🩺', type: 'assessment', text: '<strong>Recomendação:</strong> como você está voltando depois de um tempo parada, vale mostrar este treino na sua próxima consulta médica.' },
   { icon: '⏱️', type: 'assessment', text: '<strong>Tempo:</strong> aquecimento + mobilidade ~7 min → 3 pares de exercícios ~20–24 min → bike 25 min → soltura ~3 min = <strong>~1 hora</strong>. Dia de pouca energia: faça só 2 séries e 20 min de bike. Treino feito leve vale mais que treino pulado.' },
@@ -386,6 +386,7 @@ const V = {
   mobToracica5: 'https://vd.mfitpersonal.com.br/303/mp4/303.mp4',
   alongDorsais: 'https://vd.mfitpersonal.com.br/v2/1136/mp4/1136_opt.mp4',
   alongOmbros: 'https://vd.mfitpersonal.com.br/89/mp4/89.mp4',
+  alongQuad: 'https://vd.mfitpersonal.com.br/90/mp4/90.mp4',
   alongPeitoral: 'https://vd.mfitpersonal.com.br/v2/1168/mp4/1168_opt.mp4',
   alongOmbroTriceps: 'https://vd.mfitpersonal.com.br/v2/1176/mp4/1176_opt.mp4',
   alongPosterior1: 'https://vd.mfitpersonal.com.br/91/mp4/91.mp4',
@@ -404,11 +405,15 @@ const V = {
   cadeiraFlexora: 'https://vd.mfitpersonal.com.br/502/mp4/502.mp4',
   roscaMarteloSentado: 'https://vd.mfitpersonal.com.br/121/mp4/121.mp4',
   abducaoPoliaUni: 'https://vd.mfitpersonal.com.br/455/mp4/455.mp4',
+  legPressH: 'https://vd.mfitpersonal.com.br/491/mp4/491.mp4',
+  agachHalterFrente: 'https://vd.mfitpersonal.com.br/v2/1093/mp4/1093_opt.mp4',
   bike: 'https://vd.mfitpersonal.com.br/518/mp4/518.mp4',
 };
 
 const SER = '2 séries nas semanas 1 e 2; a partir da 3ª semana, 3 séries. Carga em que sobram 3 ou 4 repetições: nada de ir ao limite.';
 const AR = 'Solta o ar na força, puxa na volta: nunca prenda a respiração.';
+const AMP_LP = 'Semanas 1 e 2: desce só até o joelho fazer ~90° (sem trazer os joelhos pra barriga e sem tirar o quadril do encosto). Da 3ª semana em diante, se não doer, pode descer um pouco mais. Empurra sem travar o joelho no fim. Doeu o joelho: diminui o movimento; se continuar, pula e me avisa.';
+const AMP_AG = 'Semanas 1 e 2: desce só até ENCOSTAR de leve no banco (joelho ~90°), sem sentar nem relaxar, e sobe. Da 3ª semana em diante, se não doer, pode usar um banco um pouco mais baixo. Doeu o joelho: diminui a descida; se continuar, pula e me avisa.';
 
 // ─── Blocos compartilhados ───
 const ARTIC = {
@@ -445,11 +450,12 @@ const CARDIO_BIKE = {
 // ══════════════════ TREINO A — Glúteos + Costas + Core ══════════════════
 const AQUEC_A = {
   type: 'warmup', label: 'Aquecimento Muscular',
-  title: 'Coice na Polia + Puxada (leve)', duration: '~2 min',
+  title: 'Coice + Puxada + Leg Press (leve)', duration: '~3 min',
   meta: 'Série bem leve dos primeiros exercícios do dia',
   exercises: [
     { name: 'Glúteos Coice na Polia (leve)', muscle: 'Glúteos', duration: '1x12/perna', equipment: 'Polia baixa + caneleira', tip: 'Carga mínima, só pra acordar o glúteo e aprender o movimento.', video: V.coicePolia },
     { name: 'Puxada Neutra triangulo (leve)', muscle: 'Costas', duration: '1x12', equipment: 'Puxador', tip: 'Bem leve, só pra aquecer costas e ombros.', video: V.puxadaTriangulo },
+    { name: 'Leg Press Horizontal (leve)', muscle: 'Quadríceps / Glúteos', duration: '1x12', equipment: 'Leg press horizontal', tip: 'Carga mínima e amplitude curta, só pra aquecer o joelho antes do leg press.', video: V.legPressH },
   ]
 };
 
@@ -475,20 +481,21 @@ const BISET_A_2 = {
 
 const BISET_A_3 = {
   type: 'lift', label: 'Bi-Set 3',
-  title: 'Abdução de Quadril Máquina ↔ Elevacão Lateral Sentado com Halteres', duration: '2–3x 15 / 12 · Sem descanso no par',
-  meta: 'Glúteo + ombro, sentada nos dois. Halteres leves no chão ao lado da máquina. Descanso 60–90s ao fim do par.',
+  title: 'Leg Press Horizontal ↔ Elevacão Lateral Sentado com Halteres', duration: '2–3x 12 / 12 · Sem descanso no par',
+  meta: 'Coxa e glúteo + ombro. Halteres leves no chão ao lado do leg press. Descanso 60–90s ao fim do par.',
   exercises: [
-    { name: 'Abdução de Quadril Máquina', muscle: 'Glúteo médio', duration: '2–3x 15', equipment: 'Máquina abdutora', tip: 'Costas apoiadas no encosto. Abre as pernas controlando, segura 1 segundo aberta e fecha devagar. ' + AR + ' ' + SER, video: V.abducaoMaquina, carga: '20 a 25 kg' },
+    { name: 'Leg Press Horizontal', muscle: 'Quadríceps / Glúteos', duration: '2–3x 12', equipment: 'Leg press horizontal', tip: 'Costas e quadril bem apoiados no encosto, cabeça apoiada, pés no meio da plataforma na largura do quadril. ' + AMP_LP + ' ' + AR + ' ' + SER, video: V.legPressH, carga: '30 a 40 kg' },
     { name: 'Elevacão Lateral Sentado com Halteres', muscle: 'Ombros', duration: '2–3x 12', equipment: 'Halteres leves (no chão, ao lado)', tip: 'Sentada num banco ao lado, coluna reta. Sobe os braços pelos lados até a altura do ombro, cotovelos levemente dobrados, e desce devagar. ' + AR, video: V.elevLateralSentado, carga: '1 a 2 kg cada' },
   ]
 };
 
 const SOLTURA_A = {
   type: 'warmup', label: 'Alongamento Final',
-  title: 'Soltura — Glúteo · Costas · Ombro', duration: '~3 min',
+  title: 'Soltura — Glúteo · Coxa · Costas · Ombro', duration: '~3 min',
   meta: '10s cada, respirando fundo — só o que trabalhou hoje',
   exercises: [
     { name: 'Alongamento de Pernas sentado', muscle: 'Glúteos', duration: '10s/lado', equipment: 'Banco ou cadeira', tip: 'Sentada, cruza o tornozelo sobre o joelho da outra perna e segura 10 segundos cada lado, coluna reta.', video: V.alongPernasSentado },
+    { name: 'Alongamento de Quadríceps I', muscle: 'Quadríceps', duration: '10s/lado', equipment: 'Nenhum (apoio)', tip: 'Em pé, segurando num apoio, puxa o pé em direção ao glúteo sem forçar o joelho. 10 segundos cada lado.', video: V.alongQuad },
     { name: 'Alongamento de Dorsais I', muscle: 'Costas', duration: '10s', equipment: 'Nenhum', tip: '10 segundos, em pé, sem descer a cabeça.', video: V.alongDorsais },
     { name: 'Alongamento de Ombros', muscle: 'Ombros', duration: '10s/lado', equipment: 'Nenhum', tip: '10 segundos cada lado.', video: V.alongOmbros },
   ]
@@ -497,31 +504,31 @@ const SOLTURA_A = {
 // ══════════════════ TREINO B — Peito + Glúteos + Core ══════════════════
 const AQUEC_B = {
   type: 'warmup', label: 'Aquecimento Muscular',
-  title: 'Supino Máquina + Adução (leve)', duration: '~2 min',
+  title: 'Agachamento + Supino Máquina (leve)', duration: '~2 min',
   meta: 'Série bem leve dos primeiros exercícios do dia',
   exercises: [
+    { name: 'Agachamento com Halter na Frente (leve)', muscle: 'Quadríceps / Glúteos', duration: '1x10', equipment: 'Banco atrás (sem peso)', tip: 'Sem halter: senta e levanta do banco devagar, braços à frente. Aquece joelho e quadril.', video: V.agachHalterFrente },
     { name: 'Supino Máquina Inclinado (Pegada Neutra) (leve)', muscle: 'Peitoral', duration: '1x12', equipment: 'Máquina de supino inclinado', tip: 'Carga mínima, só pra aquecer peito e ombros.', video: V.supinoInclMaqNeutra },
-    { name: 'Adução de Quadril Máquina (leve)', muscle: 'Adutores', duration: '1x12', equipment: 'Máquina adutora', tip: 'Bem leve, amplitude confortável.', video: V.aducaoMaquina },
   ]
 };
 
 const BISET_B_1 = {
   type: 'lift', label: 'Bi-Set 1',
-  title: 'Supino Máquina Inclinado (Pegada Neutra) ↔ Perdigueiro Alternado', duration: '2–3x 12 / 8 cada lado · Sem descanso no par',
-  meta: 'Peito + abdômen/coluna. Colchonete no chão ao lado da máquina. Descanso 60–90s ao fim do par.',
+  title: 'Agachamento com Halter na Frente ↔ Supino Máquina Inclinado (Pegada Neutra)', duration: '2–3x 12 / 12 · Sem descanso no par',
+  meta: 'Pernas e glúteo + peito. Banco e halter ao lado da máquina de supino. Descanso 60–90s ao fim do par.',
   exercises: [
+    { name: 'Agachamento com Halter na Frente', muscle: 'Quadríceps / Glúteos', duration: '2–3x 12', equipment: 'Halter + banco atrás (ao lado do supino)', tip: 'Halter segurado junto ao peito (NUNCA barra nas costas), pés na largura do quadril, banco logo atrás. Tronco ereto e cabeça alta: o quadril vai pra trás como se fosse sentar. ' + AMP_AG + ' ' + AR + ' ' + SER, video: V.agachHalterFrente, carga: '4 a 6 kg (halter)' },
     { name: 'Supino Máquina Inclinado (Pegada Neutra)', muscle: 'Peitoral', duration: '2–3x 12', equipment: 'Máquina de supino inclinado', tip: 'Sentada, costas apoiadas, pegador na altura do peito. Empurra sem travar o cotovelo e volta devagar. ' + AR + ' ' + SER, video: V.supinoInclMaqNeutra, carga: '10 a 15 kg' },
-    { name: 'Perdigueiro Alternado', muscle: 'Abdômen / Coluna', duration: '2–3x 8 cada lado', equipment: 'Colchonete (ao lado da máquina)', tip: 'Em 4 apoios, cabeça alinhada com as costas (olhando pro chão, sem baixar a cabeça). Estica braço e perna opostos devagar, segura 2 segundos e volta. Coluna parada. ' + AR, video: V.perdigueiro, carga: 'Peso do corpo' },
   ]
 };
 
 const BISET_B_2 = {
   type: 'lift', label: 'Bi-Set 2',
-  title: 'Adução de Quadril Máquina ↔ Elevacão Lateral Sentado com Halteres', duration: '2–3x 15 / 12 · Sem descanso no par',
-  meta: 'Parte interna da coxa + ombro, sentada nos dois. Halteres leves ao lado da máquina. Descanso 60–90s ao fim do par.',
+  title: 'Adução de Quadril Máquina ↔ Perdigueiro Alternado', duration: '2–3x 15 / 8 cada lado · Sem descanso no par',
+  meta: 'Parte interna da coxa + abdômen/coluna. Colchonete no chão ao lado da máquina. Descanso 60–90s ao fim do par.',
   exercises: [
     { name: 'Adução de Quadril Máquina', muscle: 'Adutores', duration: '2–3x 15', equipment: 'Máquina adutora', tip: 'Costas apoiadas. Fecha as pernas controlando e abre devagar, sem forçar a abertura. ' + AR + ' ' + SER, video: V.aducaoMaquina, carga: '20 a 25 kg' },
-    { name: 'Elevacão Lateral Sentado com Halteres', muscle: 'Ombros', duration: '2–3x 12', equipment: 'Halteres leves (no chão, ao lado)', tip: 'Sentada num banco ao lado, coluna reta. Sobe os braços pelos lados até a altura do ombro e desce devagar. ' + AR, video: V.elevLateralSentado, carga: '1 a 2 kg cada' },
+    { name: 'Perdigueiro Alternado', muscle: 'Abdômen / Coluna', duration: '2–3x 8 cada lado', equipment: 'Colchonete (no chão, ao lado)', tip: 'Em 4 apoios, cabeça alinhada com as costas (olhando pro chão, sem baixar a cabeça). Estica braço e perna opostos devagar, segura 2 segundos e volta. Coluna parada. ' + AR, video: V.perdigueiro, carga: 'Peso do corpo' },
   ]
 };
 
@@ -537,10 +544,11 @@ const BISET_B_3 = {
 
 const SOLTURA_B = {
   type: 'warmup', label: 'Alongamento Final',
-  title: 'Soltura — Peito · Glúteo · Tríceps', duration: '~3 min',
+  title: 'Soltura — Peito · Coxa · Glúteo · Tríceps', duration: '~3 min',
   meta: '10s cada, respirando fundo — só o que trabalhou hoje',
   exercises: [
     { name: 'Alongamento de Peitoral', muscle: 'Peitoral', duration: '10s', equipment: 'Nenhum', tip: '10 segundos.', video: V.alongPeitoral },
+    { name: 'Alongamento de Quadríceps I', muscle: 'Quadríceps', duration: '10s/lado', equipment: 'Nenhum (apoio)', tip: 'Em pé, segurando num apoio, puxa o pé em direção ao glúteo sem forçar o joelho. 10 segundos cada lado.', video: V.alongQuad },
     { name: 'Alongamento de Pernas sentado', muscle: 'Glúteos', duration: '10s/lado', equipment: 'Banco ou cadeira', tip: 'Sentada, cruza o tornozelo sobre o joelho da outra perna e segura 10 segundos cada lado, coluna reta.', video: V.alongPernasSentado },
     { name: 'Alongamento de Ombros e Tríceps', muscle: 'Ombros / Tríceps', duration: '10s/lado', equipment: 'Nenhum', tip: '10 segundos cada lado.', video: V.alongOmbroTriceps },
   ]
